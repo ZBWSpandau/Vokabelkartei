@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSA-Training Deutsch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: Lernen am Handy, ruhig und klar
+   IDEA ein Prüfungsheft zum Durchtippen: eine Aufgabe, große Lücke, sofortige Rückmeldung mit Regel
+   PICTURE die Aufgabenkarte selbst – Lücke groß, Antworttasten als Daumenziele
+   COLOUR weiß/schwarz, ein Feld Mint #b8f5d0 für Kopf und Richtig, Korallrot für Falsch
+   TYPE Figtree 800 für Titel und Lückenwörter, Figtree 400/600 für Text
+   LAYOUT Laptop: Kopfband mit Start rechts, darunter vier Teile mit Kachelraster; Handy: eine Spalte, Karte füllt den Schirm */
+:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#505553;--line:#d6dad8;--soft:#f3f5f4;--mint:#cfe0ff;--mintink:#0d2a5c;--okbg:#dcfbe8;--okline:#1f9d5a;--nobg:#ffe4de;--noline:#c2341f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111312;--ink:#eef1ef;--mute:#a8b0ac;--line:#2e3331;--soft:#1a1e1c;--mint:#1f3561;--mintink:#d8e5ff;--okbg:#173b28;--okline:#5fd394;--nobg:#3f1d18;--noline:#ff8f7c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111312;--ink:#eef1ef;--mute:#a8b0ac;--line:#2e3331;--soft:#1a1e1c;--mint:#1f3561;--mintink:#d8e5ff;--okbg:#173b28;--okline:#5fd394;--nobg:#3f1d18;--noline:#ff8f7c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{margin:0;letter-spacing:-.02em;line-height:1.05}
+/* Kopf */
+.head{background:var(--mint);color:var(--mintink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.head h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.head p{margin:10px 0 0;font-size:17px;max-width:34em}
+.startbox{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;display:grid;gap:12px}
+.field{display:grid;gap:4px}.field label{font-size:14px;font-weight:600}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--okline);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:13px 18px;font-weight:700;min-height:48px}
+.btn:active{transform:translateY(1px)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.big{font-size:18px;width:100%}
+.btn:disabled{opacity:.45}
+/* Teile */
+main.list{padding-block:12px 40px}
+.teil{padding-top:26px}
+.teilkopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.teilkopf h2{font-size:26px;font-weight:800}.teilkopf span{color:var(--mute);font-size:14px}
+.mix{margin-left:auto;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.tile{display:grid;gap:2px;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:72px}
+.tile:hover{border-color:var(--ink)}
+.tt{font-weight:700;font-size:16px}.ex{color:var(--mute);font-size:14px}.last{font-size:13px;font-weight:600;color:var(--okline)}
+.foot{color:var(--mute);font-size:14px;padding-block:6px 32px}
+/* Quiz */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;padding-block:10px 8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+.bar .wrap{display:flex;align-items:center;gap:12px;max-width:720px}
+#count{font-weight:700;white-space:nowrap}.track{flex:1;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+#prog{height:100%;background:var(--okline);width:0;transition:width .3s}
+.x{background:none;border:0;color:var(--mute);font-size:15px;padding:8px;min-height:40px}
+.card{max-width:720px;margin:0 auto;padding-block:18px 40px}
+.modline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#modname{color:var(--mute);font-size:14px;font-weight:600}
+.rb{background:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;min-height:36px}
+.regel{background:var(--soft);border-left:4px solid var(--ink);border-radius:6px;padding:12px 14px;margin-top:10px;font-size:15px}
+#q{font-size:18px;font-weight:600;margin:16px 0 10px}
+.stim{font-size:clamp(20px,5vw,24px);line-height:1.6;margin:8px 0 18px;overflow-wrap:anywhere}
+.word{font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:-.01em}.word.sm{font-size:clamp(24px,7vw,32px)}
+.gap{display:inline-block;min-width:1.4em;border-bottom:3px solid var(--ink);background:var(--mint);border-radius:4px 4px 0 0;vertical-align:baseline;line-height:1.1}
+.gap.wide{min-width:3.2em}
+mark{background:var(--mint);color:inherit;border-radius:4px;padding:0 2px}
+.pair{display:block;font-size:19px;background:var(--soft);border-radius:10px;padding:10px 14px}
+.opts{display:grid;gap:10px}
+.opts.short{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:13px 16px;font-size:17px;min-height:52px}
+.short .opt{text-align:center;font-size:22px;font-weight:800}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opts.cmp{gap:6px}.opts.cmp .opt{padding:8px 14px;min-height:42px;font-size:15.5px;border-width:1.5px}
+.opt.right{background:var(--okbg);border-color:var(--okline)}.opt.wrong{background:var(--nobg);border-color:var(--noline)}
+.opt:disabled{cursor:default}
+/* Komma */
+.komma{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:6px}
+.komma .w{padding:2px 0}
+.slot{background:none;border:0;width:22px;height:40px;margin:0 1px;position:relative;vertical-align:baseline;padding:0}
+.slot span{position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--line)}
+.slot.on span,.slot.right span,.slot.miss span,.slot.extra span{width:auto;height:auto;background:none;bottom:2px;margin-left:-4px;font-weight:800;font-size:26px;line-height:1}
+.slot.on span::after,.slot.right span::after,.slot.miss span::after,.slot.extra span::after{content:","}
+.slot.right span{color:var(--okline)}.slot.miss span{color:var(--noline);text-decoration:underline}.slot.extra span{color:var(--noline);text-decoration:line-through}
+.slot:hover span{background:var(--ink)}.slot.on:hover span,.slot.right span,.slot.miss span,.slot.extra span{background:none}
+/* Fehlerwort */
+.fehl{line-height:2.1}.fw{background:none;border:0;border-bottom:2px dotted var(--line);padding:0 2px;font-size:inherit;border-radius:4px}
+.fw:hover:not(:disabled){background:var(--soft)}.fw.target{background:var(--mint)}.fw.wrong{background:var(--nobg);text-decoration:line-through}
+.fw:disabled{cursor:default;color:var(--ink)}
+.korr{display:grid;gap:8px}.korr label{font-weight:600}
+.korr .btn{justify-self:start}
+/* Bausatz */
+.build{min-height:3.4em;border-bottom:2px solid var(--ink);padding-bottom:8px}.start{font-weight:700}
+#line{display:inline}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:18px;min-height:44px}
+.chip:disabled{opacity:.25}.chip.in{background:var(--mint);border-color:transparent;font-size:inherit;padding:2px 8px;min-height:0;margin:2px 0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* Rückmeldung */
+.fb{border-radius:12px;padding:14px 16px;margin-top:18px;border-left:6px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okline)}.fb.no{background:var(--nobg);border-color:var(--noline)}
+.fb p{margin:4px 0}.verdict{font-weight:800;font-size:19px}.why{font-size:15px}
+#weiter{margin-top:14px;width:100%}
+/* Ergebnis */
+.res{max-width:720px;margin:0 auto;padding-block:24px 48px}
+.sheet{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.sheet .top{background:var(--mint);color:var(--mintink);padding:16px 18px}
+.sheet .top h2{font-size:28px;font-weight:800}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.meta dt{color:var(--mute)}.meta dd{margin:0;font-weight:700}
+.score{padding:16px 18px;display:grid;gap:8px}
+.big{font-size:clamp(40px,12vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.big small{font-size:.4em;color:var(--mute);font-weight:600;margin-left:8px}
+.rtrack{height:12px;background:var(--soft);border-radius:9px;overflow:hidden}#r-bar{height:100%;background:var(--okline)}
+#r-text{margin:0}
+.fehlerliste{padding:0 18px 16px}.fehlerliste h3{margin:8px 0;font-size:17px}
+.fehlerliste ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.fehlerliste li{display:grid;gap:1px}.rm{font-size:13px;color:var(--mute)}.rs{font-size:15px}.rr{font-weight:700}
+.fehlerliste li.none{color:var(--mute)}
+.ra{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.ra .btn{flex:1 1 180px}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+@media(max-width:760px){.head .wrap{grid-template-columns:minmax(0,1fr)}.head{padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.src{display:block}.src+.src{margin-top:4px}
+</style>
+
+
+</head>
+<body>
+<section id="start">
+ <header class="head pad"><div class="wrap">
+  <div><h1>MSA-Training Deutsch</h1>
+   <p>Richtig schreiben, Überarbeiten und Sprachwissen nach den MSA-Prüfungen 2023–2026. <span id="nbereiche">30</span> Bereiche, <span id="bank">1.000</span> Einträge – jede Runde wird neu gemischt.</p></div>
+  <div class="startbox">
+   <div class="row2">
+    <div class="field"><label for="name">Ihr Name</label><input id="name" autocomplete="name" placeholder="Vor- und Nachname"></div>
+    <div class="field"><label for="laenge">Aufgaben</label><select id="laenge"><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></div>
+   </div>
+   <button class="btn big" id="allmix">Prüfungsmix starten</button>
+  </div>
+ </div></header>
+ <main class="list pad"><div class="wrap" id="teile"></div>
+  <p class="wrap foot">Falsche Aufgaben kommen am Ende der Runde noch einmal. Der Name erscheint nur auf der Ergebnisseite und bleibt auf diesem Gerät.</p></main>
+</section>
+
+<section id="quiz" hidden>
+ <div class="bar pad"><div class="wrap"><span id="count">Aufgabe 1 von 10</span><div class="track"><div id="prog"></div></div><button class="x" id="abbruch">Beenden</button></div></div>
+ <div class="card pad">
+  <div class="modline"><span id="modname"></span><button class="rb" id="regelbtn" aria-expanded="false" aria-controls="regel">Regel</button></div>
+  <div class="regel" id="regel" hidden><div id="regeltext"></div></div>
+  <p id="q"></p>
+  <div id="area" class="area"></div>
+  <div id="fb" class="fb" hidden aria-live="polite"></div>
+  <button class="btn big" id="weiter" hidden>Weiter</button>
+ </div>
+</section>
+
+<section id="result" hidden>
+ <div class="res pad">
+  <div class="sheet">
+   <div class="top"><h2>Ergebnis</h2></div>
+   <dl class="meta"><dt>Name</dt><dd id="r-name"></dd><dt>Datum</dt><dd id="r-datum"></dd><dt>Bereich</dt><dd id="r-bereich"></dd></dl>
+   <div class="score"><div class="big"><span id="r-zahl"></span><small id="r-pct"></small></div><div class="rtrack"><div id="r-bar"></div></div><p id="r-text"></p></div>
+   <div class="fehlerliste" id="r-fehlerbox"><h3>Das sollten Sie wiederholen</h3><ol id="r-fehler"></ol></div>
+  </div>
+  <div class="ra"><button class="btn" id="nochmal">Neue Runde, gleicher Bereich</button><button class="btn ghost" id="zurstart">Anderen Bereich wählen</button></div>
+  <p class="hint">Zum Vorzeigen: Machen Sie ein Bildschirmfoto dieser Seite.</p>
+ </div>
+</section>
+
+<script>
+/* ===== MSA-Training: Wortbank „Richtig schreiben“ (Aufgabe 4) und „Überarbeiten“ (Aufgabe 5) =====
+   Grundlage: MSA Deutsch 2023–2026, jeweils Haupt- und Nachtermin, mit Erwartungshorizont.
+   Aufgabenformen wie in der Prüfung, Wörter und Sätze neu im gleichen Stil und auf gleichem Niveau. */
+
+/* Rechtschreibstrategien – Wortlaut wie in den Prüfungen */
+const ST = {
+ stamm:'Ich bilde ein stammverwandtes Wort.',
+ verl:'Ich verlängere das Wort.',
+ silb:'Ich zerlege das Wort in seine Silben.',
+ best:'Ich zerlege das Wort in seine Bestandteile.',
+ adj:'Ich erkenne ein typisches Adjektivsuffix.',
+ nom:'Ich erkenne ein typisches Suffix von Nomen.'
+};
+/* [Wort mit {markierter Stelle}, Frage, richtige Strategie, zwei falsche, Begründung] */
+const STRAT = [
+ ['gef{ä}hrlich','ä oder e?','stamm',['adj','silb'],'die Gefahr: verwandtes Wort mit a → ä'],
+ ['l{ä}ndlich','ä oder e?','stamm',['adj','silb'],'das Land → ä'],
+ ['verst{ä}ndlich','ä oder e?','stamm',['adj','verl'],'der Verstand → ä'],
+ ['Gel{ä}nde','ä oder e?','stamm',['nom','silb'],'das Land → ä'],
+ ['bel{ä}stigen','ä oder e?','stamm',['verl','silb'],'die Last → ä'],
+ ['Gew{ä}chshaus','ä oder e?','stamm',['best','silb'],'wachsen → ä'],
+ ['h{äu}fig','äu oder eu?','stamm',['verl','silb'],'der Haufen → äu'],
+ ['Ger{äu}sch','äu oder eu?','stamm',['nom','silb'],'rauschen → äu'],
+ ['Verk{äu}ferin','äu oder eu?','stamm',['nom','best'],'kaufen → äu'],
+ ['abh{ä}ngig','ä oder e?','stamm',['adj','silb'],'der Hang, hängen → ä'],
+ ['Ber{g}hütte','g oder k?','verl',['silb','nom'],'zerlegen und den Wortstamm verlängern: der Berg → die Berge'],
+ ['Wal{d}rand','d oder t?','verl',['silb','adj'],'zerlegen und verlängern: der Wald → die Wälder'],
+ ['Kor{b}stuhl','b oder p?','verl',['silb','stamm'],'zerlegen und verlängern: der Korb → die Körbe'],
+ ['Han{d}tuch','d oder t?','verl',['silb','adj'],'zerlegen und verlängern: die Hand → die Hände'],
+ ['wichti{g}','g oder ch?','verl',['silb','stamm'],'verlängern: wichtige → man hört g'],
+ ['zukünfti{g}','g oder ch?','verl',['silb','stamm'],'verlängern: die zukünftige → g'],
+ ['fröhli{ch}','g oder ch?','verl',['silb','stamm'],'verlängern: fröhliche → ch bleibt'],
+ ['gesun{d}','d oder t?','verl',['silb','adj'],'verlängern: gesünder → d'],
+ ['Gewi{tt}er','t oder tt?','silb',['verl','stamm'],'Ge-wit-ter: Nach kurzem Vokal hört man beim Zerlegen zwei t.'],
+ ['Spa{nn}ung','n oder nn?','silb',['nom','stamm'],'Span-nung: kurzer Vokal, doppelter Konsonant.'],
+ ['überflü{ss}ig','ss oder ß?','silb',['verl','adj'],'über-flüs-sig: kurzes ü → ss'],
+ ['schmu{tz}ig','z oder tz?','silb',['verl','stamm'],'schmut-zig: kurzes u → tz'],
+ ['Schli{tt}en','t oder tt?','silb',['verl','nom'],'Schlit-ten: kurzes i → tt'],
+ ['ho{ff}entlich','f oder ff?','silb',['adj','stamm'],'hof-fent-lich: kurzes o → ff'],
+ ['aus{s}chließlich','s oder ss?','best',['verl','adj'],'aus + schließlich: Das erste s gehört zu „aus“, das zweite zu „schließen“.'],
+ ['En{tt}äuschung','t oder tt?','best',['silb','stamm'],'Ent + täuschung: ein t von „ent-“, eins von „täuschen“.'],
+ ['Fah{rr}ad','r oder rr?','best',['silb','verl'],'Fahr + Rad: Beide Bestandteile bringen ein r mit.'],
+ ['Schi{fff}ahrt','ff oder fff?','best',['silb','verl'],'Schiff + Fahrt: Treffen drei gleiche Buchstaben aufeinander, bleiben alle stehen.'],
+ ['{k}ränklich','k oder K?','adj',['silb','verl'],'Das Suffix -lich zeigt ein Adjektiv → klein.'],
+ ['{s}chädlich','s oder S?','adj',['silb','verl'],'Das Suffix -lich zeigt ein Adjektiv → klein.'],
+ ['{u}nabhängig','u oder U?','adj',['stamm','silb'],'Das Suffix -ig zeigt ein Adjektiv → klein.'],
+ ['{e}hrgeizig','e oder E?','adj',['silb','verl'],'Das Suffix -ig zeigt ein Adjektiv → klein.'],
+ ['{v}erwendbar','v oder V?','adj',['silb','stamm'],'Das Suffix -bar zeigt ein Adjektiv → klein.'],
+ ['{r}egelmäßig','r oder R?','adj',['silb','stamm'],'Das Suffix -ig zeigt ein Adjektiv → klein.'],
+ ['{H}eiterkeit','h oder H?','nom',['adj','silb'],'Das Suffix -keit zeigt ein Nomen → groß.'],
+ ['{E}rlebnis','e oder E?','nom',['adj','silb'],'Das Suffix -nis zeigt ein Nomen → groß.'],
+ ['{F}reundschaft','f oder F?','nom',['adj','silb'],'Das Suffix -schaft zeigt ein Nomen → groß.'],
+ ['{R}eichtum','r oder R?','nom',['adj','verl'],'Das Suffix -tum zeigt ein Nomen → groß.'],
+ ['{V}eränderung','v oder V?','nom',['adj','silb'],'Das Suffix -ung zeigt ein Nomen → groß.'],
+ ['{S}icherheit','s oder S?','nom',['adj','silb'],'Das Suffix -heit zeigt ein Nomen → groß.']
+];
+
+/* das/dass: {Wort:Typ} a = Artikel, r = Relativpronomen, d = Demonstrativpronomen, k = Konjunktion */
+const DASS = [
+ '{Dass:k} Gefrorenes ein Genuss ist, {das:d} wusste schon Kaiser Nero.',
+ '{Dass:k} Spam-Mails versendet werden, {das:d} kann man nicht beeinflussen.',
+ '{Dass:k} sie einmal auf dem Land leben würde, {das:d} hatte sie nicht gedacht.',
+ 'Das Problem ist, {dass:k} die Produkte nicht recycelt werden können.',
+ '{Dass:k} Unordnung zur Belastung werden kann, zeigt eine aktuelle Studie.',
+ '{Das:a} Gesetz, {das:r} im Frühjahr beschlossen wurde, tritt erst später in Kraft.',
+ 'Die Autorin betont, {dass:k} {das:a} Ehrenamt unterschätzt wird.',
+ 'Viele wissen nicht, {dass:k} Rechenzentren enorme Mengen Strom verbrauchen.',
+ 'Er vergaß {das:a} Glas auf der Veranda.',
+ 'Er vergaß ein Glas, {das:r} mit Limonade gefüllt war.',
+ '{Das:d} ist die Veranda, auf der er sein Glas vergaß.',
+ 'Jedes Selfie, {das:r} gepostet wird, verbraucht Energie.',
+ 'In diesem Fall ist {das:d} Ökostrom.',
+ 'Die Studie belegt, {dass:k} junge Menschen seltener Zeitung lesen.',
+ '{Dass:k} die Mieten steigen, {das:d} spüren vor allem Familien.',
+ '{Das:a} Projekt, {das:r} die Schülerinnen geplant haben, wird von der Stadt gefördert.',
+ 'Es ist erwiesen, {dass:k} Pilze zum Gleichgewicht der Natur beitragen.',
+ 'Daraus ergibt sich, {dass:k} man nur so viele Pilze sammeln sollte wie nötig.',
+ 'Kaum jemand glaubt, {dass:k} sich {das:a} Verhalten der Menschen schnell ändert.',
+ '{Das:a} Unternehmen, {das:r} sie gegründet hat, wächst schnell.',
+ 'Ich habe nicht gewollt, {dass:k} diese Regeln für alle gelten.',
+ '{Dass:k} er so lange lebte, {das:d} hatte niemand erwartet.',
+ 'Wir hoffen, {dass:k} {das:a} neue Jugendzentrum bald öffnet.',
+ '{Das:d} hätte ich nicht gedacht.',
+ 'Sie kauft {das:a} Kleid, {das:r} am längsten hält.',
+ 'Fest steht, {dass:k} er noch viel reisen will.',
+ '{Das:a} Smartphone ist für viele Jugendliche unverzichtbar.',
+ 'Der Bericht zeigt, {dass:k} {das:a} Interesse an Ausbildungsberufen sinkt.',
+ 'Wir sahen ein Haus, {das:r} seit Jahren leer stand.',
+ '{Das:d} ist ein Datenverbrauch, der nicht nötig ist.',
+ 'Es wäre gut, {dass:k} wir früher anfangen.',
+ 'Sie glaubt nicht, {dass:k} {das:a} Ergebnis stimmt.',
+ '{Dass:k} Kleidung so billig ist, {das:d} hat ökologische Folgen.',
+ 'Ein Buch, {das:r} man nicht weglegen kann, ist ein Glücksfall.',
+ 'Wichtig ist, {dass:k} jeder seinen eigenen Datenverbrauch kennt.'
+];
+const DASSTYP = { a:'Artikel', r:'Relativpronomen', d:'Demonstrativpronomen', k:'Konjunktion' };
+
+/* Getrennt oder zusammen: [Satz mit [richtig|falsch], Begründung] */
+const GETR = [
+ ['Ich nahm den Rucksack, [in dem|indem] die Noten steckten.','in dem = in welchem (Präposition + Relativpronomen): getrennt.'],
+ ['Der Sänger übte, [indem|in dem] er dieselbe Stelle wiederholte.','indem = dadurch, dass (Konjunktion): zusammen.'],
+ ['Sie verschafft sich Platz, [indem|in dem] sie den Topf beiseiteschiebt.','indem = dadurch, dass: zusammen.'],
+ ['Die Großmutter nimmt den Topf, [in dem|indem] die Teigtaschen liegen.','in dem = in welchem: getrennt.'],
+ ['Das Musikzimmer war nicht [so weit|soweit] entfernt.','so weit = so fern (Adverb + Adjektiv): getrennt.'],
+ ['[Soweit|So weit] ich weiß, heißt der Professor Goldstein.','soweit = Konjunktion („in dem Maß, wie“): zusammen.'],
+ ['Der Sommer ist schon [so weit|soweit] fortgeschritten.','so weit = in diesem Umfang: getrennt.'],
+ ['Es ist nicht [zu sehen|zusehen], was die Medien mit einem machen.','zu sehen = erkennen können (zu + Infinitiv): getrennt.'],
+ ['Ich möchte dir beim Kochen [zusehen|zu sehen].','zusehen = zuschauen (ein Verb): zusammen.'],
+ ['Bei dem Vortrag musst du [frei sprechen|freisprechen] können.','frei sprechen = ohne Zettel sprechen: getrennt.'],
+ ['Das Gericht wird den Angeklagten [freisprechen|frei sprechen].','freisprechen = für unschuldig erklären (neue Bedeutung): zusammen.'],
+ ['Der Fahrer konnte sich vom Vorwurf nicht [freisprechen|frei sprechen].','sich freisprechen = sich entlasten (neue Bedeutung): zusammen.'],
+ ['Die Autos sind ins Rutschen gekommen und [zusammengefahren|zusammen gefahren].','zusammenfahren = zusammenstoßen (neue Bedeutung): zusammen.'],
+ ['Wir sind gestern [zusammen gefahren|zusammengefahren], weil das billiger war.','zusammen fahren = gemeinsam fahren: getrennt.'],
+ ['Der Postbote kann den Brief nicht [zustellen|zu stellen].','zustellen = liefern (ein Verb): zusammen.'],
+ ['Ich habe nicht vor, den Schrank ans Fenster [zu stellen|zustellen].','zu stellen = zu + Infinitiv „stellen“: getrennt.'],
+ ['[Nachdem|Nach dem] er die Lehre absolviert hatte, ging er nach Halle.','nachdem = Konjunktion, leitet einen Nebensatz ein: zusammen.'],
+ ['[Nach dem|Nachdem] Abendessen gingen wir spazieren.','nach dem = Präposition + Artikel vor einem Nomen: getrennt.'],
+ ['Du darfst nicht [daran zweifeln|daranzweifeln].','daran ist ein eigenes Wort: getrennt.'],
+ ['Der Polizist wollte dem Fehler [auf den Grund|aufdengrund] gehen.','feste Wendung aus mehreren Wörtern: getrennt.'],
+ ['Man sollte den Laptop nicht dauerhaft [eingeschaltet lassen|eingeschaltetlassen].','Partizip + Verb: getrennt.'],
+ ['Alle Maßnahmen [zusammengefasst|zusammen gefasst] ergeben ein besseres Bild.','zusammenfassen = kurz wiedergeben (ein Verb): zusammen.'],
+ ['Wir sollten die Idee sofort [festhalten|fest halten].','festhalten = notieren, bewahren (neue Bedeutung): zusammen.'],
+ ['Diese Aufgabe wird dir sicher nicht [schwerfallen|schwer fallen].','schwerfallen = Mühe machen (neue Bedeutung): zusammen.'],
+ ['Die Maßnahmen sollen helfen, Kosten [zu sparen|zusparen].','zu + Infinitiv: getrennt.']
+];
+
+/* Groß/klein + Regel: [Satz mit [WORT in richtiger Schreibung], Regelcode] */
+const GKR = {
+ N:'Nomen werden großgeschrieben.',
+ NV:'Nominalisierte Verben werden großgeschrieben.',
+ NA:'Nominalisierte Adjektive werden großgeschrieben.',
+ NP:'Nominalisierte Partizipien werden großgeschrieben.',
+ SUP:'Superlative werden kleingeschrieben.',
+ NUM:'Numeralien werden kleingeschrieben.',
+ ADV:'Adverbien werden kleingeschrieben.',
+ ADJ:'Adjektive werden kleingeschrieben.',
+ PART:'Partizipien werden kleingeschrieben.'
+};
+const GKRWHY = {
+ N:'Ein Nomen – erkennbar am Artikel oder Begleiter davor (<i>des, zum, eines</i>).',
+ NV:'Ein Verb wird mit Begleiter (<i>das, beim, durch fleißiges</i>) zum Nomen.',
+ NA:'Ein Adjektiv wird nach <i>etwas, nichts, viel, alles</i> oder mit Artikel ohne folgendes Nomen zum Nomen. Auch: <i>von Weitem, im Allgemeinen</i>.',
+ NP:'Ein Partizip wird nach <i>nichts, etwas</i> oder mit Artikel zum Nomen: <i>nichts Gebratenes</i>.',
+ SUP:'<b>am</b> + Superlativ auf -sten: <i>am leichtesten, am wichtigsten</i>.',
+ NUM:'Zahlwörter unter einer Million und <i>ein paar</i> (= einige) schreibt man klein.',
+ ADV:'Adverbien schreibt man klein: <i>vormittags, abends, rechts, zweimal</i>. Das -s ist hier ein Wortbildungssuffix, keine Genitivendung.',
+ ADJ:'Das Adjektiv bezieht sich auf ein Nomen, das davor oder danach steht (oder mitgedacht wird): klein.',
+ PART:'Das Partizip begleitet ein Nomen oder beschreibt eine Tätigkeit: klein.'
+};
+const GKS = [
+ ['Beim Vorspielen sollte er etwas [Schweres] spielen.','NA'],
+ ['Dieses Stück war am [leichtesten] zu lernen.','SUP'],
+ ['Er hat schon [hundert] Konzerte gegeben.','NUM'],
+ ['Durch fleißiges [Üben] erlernte er das Klavierspielen.','NV'],
+ ['Er darf nichts [Gebratenes] essen.','NP'],
+ ['Sie sieht ihn schon von [Weitem].','NA'],
+ ['Dort hinten liegt ein [weites] Feld.','ADJ'],
+ ['Von allen Freunden ist er am [ältesten].','SUP'],
+ ['Sie trafen sich zum ersten [Mal].','N'],
+ ['Sie haben [tausend] Ideen.','NUM'],
+ ['Das [Betreten] des Lehrerzimmers war verboten.','NV'],
+ ['Ein [paar] Jahre später wurde er krank.','NUM'],
+ ['Ich räume meinen Kleiderschrank [vormittags] ein.','ADV'],
+ ['Den Großteil des [Vormittags] räumt sie auf.','N'],
+ ['Ihr Platz befand sich [rechts] neben der Tür.','ADV'],
+ ['Wegen des gültigen [Rechts] hatte sie gute Chancen.','N'],
+ ['Eines [Sonntags] kam Paula zu Besuch.','N'],
+ ['Er wollte nicht den [Kürzeren] ziehen.','NA'],
+ ['Am [wichtigsten] ist es, den eigenen Datenverbrauch zu kennen.','SUP'],
+ ['Jedes Selfie erzeugt Emissionen, jedes [weitere] macht die Erde wärmer.','ADJ'],
+ ['Das [Recyceln] von Kleidung ist aufwendig.','NV'],
+ ['Im [Allgemeinen] kauft sie gebrauchte Kleidung.','NA'],
+ ['Die [gekauften] Lebensmittel sollten zum Bedarf passen.','PART'],
+ ['Die [Reisenden] warteten auf dem Bahnsteig.','NP'],
+ ['Sie las den Text [zweimal] durch.','ADV'],
+ ['Die Firma hat [zwanzig] neue Stellen geschaffen.','NUM'],
+ ['Wir erwarten nichts [Besseres].','NA'],
+ ['Sie kommt immer [abends] nach Hause.','ADV'],
+ ['Er fuhr am [schnellsten] von allen.','SUP'],
+ ['Das [Warten] auf die Ergebnisse war schwer.','NV'],
+ ['Sie trägt eine [abgetragene] Jacke.','PART'],
+ ['(*) Diese Bettwäsche war die [drittpeinlichste].','ADJ'],
+ ['(*) Die Mayonnaise ist die [beste], die Amerika kennt.','ADJ'],
+ ['Das [Gesagte] wurde protokolliert.','NP']
+];
+
+/* Suffix, das über Groß-/Kleinschreibung entscheidet: [Wort, Suffix, (optional) gezielter Fehlgriff] */
+const SUFF = [
+ ['Reichtum','-tum'],['Bekanntschaften','-schaft'],['Versäumnisse','-nis'],['unberechenbar','-bar'],['sonderbar','-bar'],
+ ['Freundschaften','-schaft'],['unverzichtbar','-bar'],['automatisch','-isch'],['Krankheiten','-heit'],['Kränkungen','-ung'],
+ ['Ereignisse','-nis'],['Möglichkeiten','-keit'],['Wachstum','-tum'],['Heiterkeit','-keit'],['gefährlich','-lich'],
+ ['sparsam','-sam'],['lebhaft','-haft'],['kindisch','-isch'],['Erfahrungen','-ung'],['Gemeinschaften','-schaft'],
+ ['Zeugnisse','-nis'],['ratlos','-los'],['Eigentum','-tum'],['Sicherheiten','-heit'],['nachhaltig','-ig'],
+ ['Bewegungen','-ung'],['wunderbar','-bar'],['traumhaft','-haft'],['politisch','-isch'],['Neuheiten','-heit'],
+ ['Freundlichkeit','-keit','-lich'],['Gemeinsamkeiten','-keit','-sam'],['wissenschaftlich','-lich','-schaft'],
+ ['Abhängigkeit','-keit','-ig'],['Wirtschaftlichkeit','-keit','-lich']
+];
+const SUFFALL = ['-ung','-heit','-keit','-nis','-schaft','-tum','-bar','-isch','-lich','-ig','-sam','-haft','-los'];
+
+/* ===== Aufgabe 5: Überarbeiten ===== */
+/* R: [Satz, falsches Wort, richtig, Begründung] */
+const UR = [
+ ['Geisternetze werden von Fischern vorsätzlich im Meer endsorgt.','endsorgt','entsorgt','ent- hat nichts mit „Ende“ zu tun.'],
+ ['Es ist wichtig, dass Netze garnicht erst im Meer landen.','garnicht','gar nicht','„gar nicht“ schreibt man getrennt.'],
+ ['Die Arten haben sich an das Leben in der Tiefsee angepaßt.','angepaßt','angepasst','Nach kurzem Vokal ss (nicht ß).'],
+ ['Tiefseefische können den enormen Druck aushallten.','aushallten','aushalten','halten – kein Doppelkonsonant: hal-ten.'],
+ ['Aufgrund der dort vorhandenden Bedingungen ist die Forschung teuer.','vorhandenden','vorhandenen','vorhanden + Endung -en: vorhandenen.'],
+ ['Lebensmittel kann man essen, solange sie geniesbar sind.','geniesbar','genießbar','genießen: langes ie + scharfes s → ß.'],
+ ['Diese Sporen dienen der Erhalltung der Art.','Erhalltung','Erhaltung','erhalten: kein Doppelkonsonant.'],
+ ['Nach längerer Aufbewarung zersetzt sich das Eiweiß.','Aufbewarung','Aufbewahrung','aufbewahren: mit Dehnungs-h.'],
+ ['Wichtig ist eine Kombination aus Materialien und Metoden.','Metoden','Methoden','Fremdwort mit th: die Methode.'],
+ ['In den 1980er Jahren wurde Hip-Hop pobulär.','pobulär','populär','Fremdwort: populär (mit p).'],
+ ['Das Miksen von Beats legte den Grundstein für den Hip-Hop.','Miksen','Mixen','Fremdwort mit x: mixen.'],
+ ['Die Firma hat ihre Kosten drastisch reduziert, um konkurenzfähig zu bleiben.','konkurenzfähig','konkurrenzfähig','die Konkurrenz: rr.'],
+ ['Der Bürgermeister hat die Entscheidung entgültig getroffen.','entgültig','endgültig','Hat mit „Ende“ zu tun: end-.'],
+ ['Sein Wiederspruch kam sofort.','Wiederspruch','Widerspruch','wider = gegen.'],
+ ['Viele Jugendliche nutzen ihr Smartphone täglich mehrere Stunden, obwohl es ihnen eigendlich schadet.','eigendlich','eigentlich','Merkwort: eigen-t-lich.'],
+ ['Die Antwort der Behörde hat viele Bürger endtäuscht.','endtäuscht','enttäuscht','ent- + täuschen: zwei t.'],
+ ['Das Ergebniss der Umfrage war eindeutig.','Ergebniss','Ergebnis','Die Endung -nis hat ein s.'],
+ ['Die Komission legt ihren Bericht vor.','Komission','Kommission','die Kommission: mm und ss.'],
+ ['Der Rytmus des Gedichts ist gleichmäßig.','Rytmus','Rhythmus','Fremdwort: Rh-y-th-mus.'],
+ ['Die Ergebnisse sind ziehmlich eindeutig.','ziehmlich','ziemlich','ziemlich: ohne h.'],
+ ['Die Vorraussetzung für die Stelle ist der MSA.','Vorraussetzung','Voraussetzung','vor + aus: ein r.'],
+ ['Das Paket wurde seperat geliefert.','seperat','separat','Merkwort: se-pa-rat.'],
+ ['Englischkenntnisse sind heute in vielen Berufen Standart.','Standart','Standard','der Standard: mit d.'],
+ ['Die Tiere werden zur Todesfalle für Fische und Seevögel, die sich darin verfangen und ertrincken.','ertrincken','ertrinken','Nach n nie ck.'],
+ ['Die Diskusion im Bundestag dauerte mehrere Stunden.','Diskusion','Diskussion','die Diskussion: ss.'],
+ ['Viele Menschen konsumiren mehr, als sie brauchen.','konsumiren','konsumieren','Verben auf -ieren: konsumieren.']
+];
+
+/* Kommasätze: | markiert ein Komma. Typ:
+   auf = Aufzählung, reihe = Satzreihe, gef = Satzgefüge (Haupt- und Nebensatz, auch Relativsatz),
+   inf = Infinitivgruppe mit Einleitewort (um, ohne, statt … zu), infn = Infinitivgruppe, die von einem Nomen abhängt,
+   app = Apposition, ent = entgegenstellende Konjunktion (aber, sondern, doch) */
+const KOM = [
+ ['In diesem Film gibt es Autos| Hoverboards und andere Dinge.','auf'],
+ ['Burak Ata| ein Elektroniker| beschäftigt sich mit Flugtaxis.','app'],
+ ['Die Drohne kann genutzt werden| um von einem Ort zum anderen zu kommen.','inf'],
+ ['Der Knackpunkt ist| dass unsere Produkte komplett elektrisch sind.','gef'],
+ ['Beide kehrten nach Berlin zurück| arbeiteten in der Eventbranche.','auf'],
+ ['Das Ziel ist nicht nur ein großer Ertrag| sondern auch ein gesunder Boden.','ent'],
+ ['Es bietet jungen Menschen die Möglichkeit| einen eigenen Betrieb aufzubauen.','infn'],
+ ['Er bot ihnen ein Stück Land an| das zu seinem Betrieb gehört.','gef'],
+ ['Anna Klaft| die Vorsitzende des Verbands| äußert ihre Sorgen.','app'],
+ ['Jede Suche| jede E-Mail und jedes Video beschäftigen Rechenzentren.','auf'],
+ ['Wenn jeder drei Stunden Filme schaut| wird der Datenstrom nicht reduziert.','gef'],
+ ['Rechenzentren benötigen viel Strom| um die Prozessoren zu kühlen.','inf'],
+ ['Sie schalten den Fernseher aus| der Stick saugt weiter Daten.','reihe'],
+ ['Eltern haben das Recht| gegen ihre Kinder zu argumentieren.','infn'],
+ ['Hier wird kommuniziert| gespielt| diskutiert.','auf'],
+ ['Sie nannte viele Gründe| die gegen den Verzicht sprechen.','gef'],
+ ['Man kann das nicht verbieten| so einfach geht das nicht.','reihe'],
+ ['Das Internet war eine wichtige Quelle| nirgendwo sonst gab es so viel zu lesen.','reihe'],
+ ['Was er beruflich machen will| weiß er noch nicht.','gef'],
+ ['Sie fragte sich| ob sie die richtige Entscheidung getroffen hatte.','gef'],
+ ['Er baute eine Website| drehte einen Film und schrieb Texte.','auf'],
+ ['Sie bückte sich| um die Hose aufzuheben.','inf'],
+ ['Seine Mutter| die gerade gehen wollte| blieb stehen.','gef'],
+ ['Die Textilindustrie predigt Nachhaltigkeit| doch sie bringt jeden Monat eine neue Kollektion heraus.','ent'],
+ ['Hip-Hop drückte sich nicht nur in Musik| sondern auch in Mode aus.','ent'],
+ ['Die Hip-Hop-Kultur inspiriert Menschen| ihre Stimme zu erheben.','infn'],
+ ['Um ihre Haltbarkeit zu verlängern| werden Lebensmittel eingefroren.','inf'],
+ ['Die App ermöglicht das Abholen von Essen| das sonst weggeworfen wird.','gef'],
+ ['Die Tiefsee| das sind rund 60 Prozent der Erdoberfläche| ist kaum erforscht.','app'],
+ ['Sie werden zur Falle für Fische| Robben und Schildkröten.','auf'],
+ ['Man sollte nur junge| feste Pilze sammeln.','auf'],
+ ['Er ging einkaufen| ohne einen Zettel mitzunehmen.','inf'],
+ ['Der Plan war gut| aber das Geld reichte nicht.','ent'],
+ ['Sie hatte keine Lust mehr| ihr Zimmer aufzuräumen.','infn'],
+ ['Die Schule| ein alter Backsteinbau| wird saniert.','app'],
+ ['Es regnete stark| die Straßen waren überflutet.','reihe'],
+ ['Obwohl die Preise steigen| kaufen viele Menschen weiter Fast Fashion.','gef'],
+ ['Die Ausbildung ist anstrengend| sie macht ihm aber Spaß.','reihe'],
+ ['Viele Jugendliche haben den Wunsch| nach der Schule ins Ausland zu gehen.','infn'],
+ ['Sie wollte nicht nur Geld verdienen| sondern auch etwas lernen.','ent'],
+ ['Statt den Bus zu nehmen| fuhr er mit dem Fahrrad.','inf'],
+ ['Herr Yilmaz| der neue Kursleiter| stellte sich vor.','app'],
+ ['Die Wohnung ist klein| doch sie liegt zentral.','ent'],
+ ['Die Firma sucht Auszubildende| die zuverlässig und teamfähig sind.','gef'],
+ ['Der Verein hat beschlossen| die Beiträge zu senken.','infn']
+];
+const KTYP = { auf:'Aufzählung', reihe:'Satzreihe', gef:'Satzgefüge', inf:'Infinitivgruppe mit Einleitewort', infn:'Infinitivgruppe, die von einem Nomen abhängt', app:'Apposition', ent:'entgegenstellende Konjunktion' };
+const KERK = {
+ auf:'<b>Aufzählung</b>: Gleichrangige Wörter, Wortgruppen oder Prädikate werden durch Komma getrennt – außer vor <i>und</i> / <i>oder</i>.',
+ reihe:'<b>Satzreihe</b>: Zwei Hauptsätze stehen nebeneinander. In beiden steht das konjugierte (gebeugte) Verb an zweiter Stelle.',
+ gef:'<b>Satzgefüge</b>: Hauptsatz und Nebensatz. Der Nebensatz beginnt mit einem Einleitewort – Konjunktion (<i>weil, dass, wenn</i>), Relativpronomen (<i>der, die, das</i>) oder Fragewort bzw. <i>ob</i> bei der indirekten Frage (<i>Was er machen will, …</i>) –, das konjugierte Verb steht am Ende.',
+ inf:'<b>Infinitivgruppe mit Einleitewort</b>: <i>um, ohne, statt, anstatt, außer … zu</i> – hier steht immer ein Komma.',
+ infn:'<b>Infinitivgruppe, die von einem Nomen abhängt</b>: Die zu-Gruppe erklärt ein Nomen davor (<i>die Möglichkeit, … zu …</i>).',
+ app:'<b>Apposition</b>: Ein Nachtrag erklärt ein Nomen genauer (<i>Burak Ata, ein Elektroniker, …</i>). Er steht zwischen zwei Kommas.',
+ ent:'<b>Entgegenstellende Konjunktion</b>: Vor <i>aber, sondern, doch, jedoch</i> steht ein Komma.'
+};
+
+/* G und A: [Satz, Fehlerart, richtige Verbesserung, falsche, falsche, Begründung] */
+const UGA = [
+ ['Die Hip-Hop entwickelte sich in den späten 1970er Jahren.','G (Genus)','Die Hip-Hop → Der Hip-Hop','entwickelte → entwickelt','späten → spätem','der Hip-Hop ist maskulin.'],
+ ['Jugendliche, inspiriert von ihren Umfeld, begannen zu rappen.','G (Kasus)','ihren Umfeld → ihrem Umfeld','Jugendliche → Jugendlichen','begannen → begonnen','von + Dativ: von ihrem Umfeld.'],
+ ['Der Pilz stellt nur ein Teil der eigentlichen Pflanze dar.','G (Kasus)','ein Teil → einen Teil','Der Pilz → Den Pilz','der eigentlichen → die eigentliche','darstellen + Akkusativ: einen Teil.'],
+ ['Es ist klar erwiesen, das Pilze einen großen Beitrag leisten.','G (Konjunktion)','das → dass','einen → ein','erwiesen → bewiesen','Einleitewort eines Nebensatzes: dass.'],
+ ['Sammler sollten nur Pilze nehmen, die sie eindeutlich erkennen.','G (Lexik)','eindeutlich → eindeutig','Sammler → Sammlern','erkennen → erkannten','Das Wort heißt „eindeutig“.'],
+ ['Bei Anzeichen wie Sehstörungen und Schweißausbrüche ist ein Arzt aufzusuchen.','G (Kasus)','Schweißausbrüche → Schweißausbrüchen','Sehstörungen → Sehstörung','ein Arzt → einen Arzt','bei/wie + Dativ Plural: Schweißausbrüchen.'],
+ ['Die Produktion hat Folgen, denn die Industrie benötigte viel Wasser.','G (Tempus)','benötigte → benötigt','hat → hatte','Folgen → Folge','Der Satz steht im Präsens.'],
+ ['Kleidung enthält häufig Polyester, damit die Produktion explodiert.','G (Konjunktion)','damit → sodass','häufig → häufiger','explodiert → explodierte','Folge, nicht Zweck: sodass.'],
+ ['Kleidung ist längst zu ein Wegwerfartikel geworden.','G (Kasus)','zu ein → zu einem','ist → war','geworden → werden','zu + Dativ: zu einem.'],
+ ['Weltweit treiben Millionen solche Netze durch die Meere.','G (Kasus)','solche Netze → solcher Netze','treiben → treibt','die Meere → den Meeren','Millionen + Genitiv: Millionen solcher Netze.'],
+ ['Wale sterben, obwohl sie es nicht schaffen, an die Oberfläche zu gelangen.','G (Konjunktion)','obwohl → weil','sterben → starben','zu gelangen → gelangen','Grund, kein Gegensatz: weil.'],
+ ['Früher hatten Fischer Netze verloren, allerdings sind diese aus Hanf.','G (Tempus)','sind → waren','hatten → haben','verloren → verlieren','Vergangenheit: waren.'],
+ ['Heute die Fischernetze aus Kunststoff bestehen.','G (Satzbau)','Heute bestehen die Fischernetze aus Kunststoff.','Heute die Fischernetze bestehen aus Kunststoff.','Die Fischernetze heute aus Kunststoff bestehen.','Im Hauptsatz steht das konjugierte Verb an zweiter Stelle.'],
+ ['Eine Ausbildung der Seeleute und Rücknahmesysteme könnte helfen.','G (Numerus)','könnte → könnten','Seeleute → Seemann','helfen → geholfen','Zwei Subjekte (… und …): Plural.'],
+ ['Hier herrscht Dunkelheit, obwohl kein Pflanzenwachstum möglich ist.','G (Konjunktion)','obwohl → sodass','herrscht → herrschte','möglich → unmöglich','Folge der Dunkelheit: sodass (oder: deshalb).'],
+ ['Die Temperatur beträgt in 6000 Meter Tiefe fast null Grad.','G (Kasus)','6000 Meter → 6000 Metern','beträgt → betragen','null Grad → nullen Grad','in + Dativ Plural: in 6000 Metern Tiefe.'],
+ ['Andere Arten, wie der Ruderfußkrebs, erzeugt selbst Licht.','G (Numerus)','erzeugt → erzeugen','Arten → Art','Licht → Lichter','Subjekt ist „Arten“ (Plural).'],
+ ['Holt man sie an die Oberfläche, sie überleben nur wenige Stunden.','G (Satzbau)','…, überleben sie nur wenige Stunden.','…, sie nur wenige Stunden überleben.','…, sie überlebten nur wenige Stunden.','Nach dem vorangestellten Nebensatz folgt das Verb direkt.'],
+ ['Man sollte sich regelmäßig ein Überblick verschaffen.','G (Kasus)','ein Überblick → einen Überblick','sich → sie','verschaffen → schaffen','sich etwas verschaffen + Akkusativ: einen Überblick.'],
+ ['Der Menge der Lebensmittel sollte geplant werden.','G (Genus)','Der Menge → Die Menge','sollte → sollten','geplant → planen','die Menge ist feminin.'],
+ ['Ein nachhaltiger Umgang von Lebensmitteln hilft, Kosten zu sparen.','G (Präposition)','von → mit','hilft → helfen','zu sparen → sparen','der Umgang mit etwas.'],
+ ['Blockpartys wurden beliebt, wann Rapper ihre Reime improvisierten.','G (Konjunktion)','wann → als','wurden → werden','ihre → seine','Einmalig in der Vergangenheit: als.'],
+ ['DJs wie Kool Herc machten neue Techniken.','A (Wortgebrauch)','machten → entwickelten','DJs → DJ','neue → neuen','„Techniken entwickeln“ ist der treffende Ausdruck.'],
+ ['In den 1990er Jahren zeigte sich die Vielfalt der Kultur durch voll viele Subgenres.','A (Umgangssprache)','voll viele → sehr viele','zeigte → zeigten','Vielfalt → Vielfältigkeit','„voll“ ist umgangssprachlich.'],
+ ['Aus Resten lassen sich Suppen easy herstellen.','A (Umgangssprache)','easy → leicht','lassen → ließen','Suppen → Suppe','„easy“ ist umgangssprachlich.'],
+ ['Die Reste können zur Lebensmittelrettung an Initiativen auch gespendet werden.','A (Satzstellung)','Die Reste können zur Lebensmittelrettung auch an Initiativen gespendet werden.','Die Reste auch können zur Lebensmittelrettung an Initiativen gespendet werden.','Die Reste können zur Lebensmittelrettung an Initiativen gespendet auch werden.','„auch“ gehört vor „an Initiativen“: Man kann die Reste auch spenden.'],
+ ['Er ist der Fruchtkörper, der eine mega Menge Sporen bildet.','A (Umgangssprache)','mega → große','bildet → bilden','der → die','„mega“ ist umgangssprachlich.'],
+ ['Die Pilze sollten noch am gleichen Tag überarbeitet werden.','A (Wortwahl)','überarbeitet → verarbeitet','gleichen → selben','sollten → sollen','Lebensmittel werden verarbeitet.'],
+ ['Das Motto lautet: Immer mehr, immer öfters.','A (Umgangssprache)','öfters → öfter','lautet → lautete','mehr → mehrere','„öfters“ ist umgangssprachlich.'],
+ ['Am meisten können Konsumenten bewirken, indem sie ihre Klamotten länger tragen.','A (Umgangssprache)','Klamotten → Kleidung','bewirken → bewirkt','tragen → trugen','„Klamotten“ ist umgangssprachlich.'],
+ ['Taucher rackern sich ab, alte Netze zu bergen.','A (Umgangssprache)','rackern sich ab → bemühen sich','alte → alten','zu bergen → bergen','„sich abrackern“ ist umgangssprachlich.'],
+ ['Die Nahrungssuche ist wegen der Dunkelheit voll hart.','A (Umgangssprache)','voll hart → sehr mühsam','Nahrungssuche → Nahrung','wegen → trotz','„voll hart“ ist umgangssprachlich.'],
+ ['Polyester lagert sich ähnlich wie eine Plastiktüte in Form von Mikropartikeln aus.','G (Wortwahl)','lagert sich aus → lagert sich ab','ähnlich → ähnliche','Form → Formen','Das Verb heißt „sich ablagern“.']
+];
+
+/* ===== MSA-Training: Wortbank „Sprachwissen und Sprachbewusstheit“ (Aufgaben 15x und 25x) =====
+   Grundlage: MSA Deutsch 2023–2026, Haupt- und Nachtermin. */
+
+/* Fremdwort → deutsche Bezeichnung (aus den Prüfungen, ergänzt um gleichartige Wörter) */
+const FREMD = [
+ ['Hygiene','Sauberkeit'],['Konfekt','Süßigkeit'],['Delikatesse','Köstlichkeit'],['Ära','Zeitalter'],['Aroma','Geschmack'],
+ ['Emission','Ausstoß'],['Priorisierung','Bevorzugung'],['Konsum','Verbrauch'],['Komprimierung','Verdichtung'],['Effizienz','Wirksamkeit'],
+ ['regenerativ','erneuerbar'],['vegan','ohne tierische Bestandteile'],['Saison','Zeitabschnitt'],['Erosion','Abtragung'],['konventionell','herkömmlich'],
+ ['typisch','bezeichnend'],['autonom','eigenständig'],['konkret','gegenständlich'],['regulär','vorschriftsmäßig'],['komplett','vollständig'],
+ ['Rebellion','Aufstand'],['Chat','Unterhaltung'],['Prinzip','Grundsatz'],['Kooperation','Zusammenarbeit'],['Epilog','Nachwort'],
+ ['Imperium','Herrschaftsbereich'],['absolvieren','abschließen'],['faszinieren','bezaubern'],['Delegation','Abordnung'],['investieren','anlegen'],
+ ['Resonanz','Rückmeldung'],['Minimalismus','Beschränkung auf das Wesentliche'],['Projekt','Vorhaben'],['Flexibilität','Anpassungsfähigkeit'],
+ ['konservieren','haltbar machen'],['nuancieren','abstufen'],['reduzieren','verringern'],['demonstrieren','veranschaulichen'],
+ ['Highlight','Höhepunkt'],['Faible','Vorliebe'],['Prognose','Vorhersage'],['Defizit','Mangel'],['Kompromiss','Einigung durch Zugeständnisse'],
+ ['Konsequenz','Folge'],['Motivation','Antrieb'],['Perspektive','Blickwinkel'],['Konflikt','Streit'],['Kriterium','Merkmal'],
+ ['Strategie','Vorgehensweise'],['Toleranz','Duldsamkeit'],['Innovation','Neuerung'],['Mobilität','Beweglichkeit'],['optimal','bestmöglich'],
+ ['relevant','bedeutsam'],['Diskriminierung','Benachteiligung'],['Integration','Eingliederung'],['Fazit','Schlussfolgerung'],['Hypothese','Annahme'],
+ ['ignorieren','nicht beachten'],['kritisieren','bemängeln'],['präsentieren','vorstellen'],['analysieren','untersuchen'],['Engagement','Einsatz'],
+ ['Image','Ansehen'],['Qualifikation','Befähigung'],['Kapazität','Fassungsvermögen'],['Distanz','Abstand'],['Dilemma','Zwangslage'],
+ ['explizit','ausdrücklich'],['potenziell','möglicherweise'],['Initiative','Anstoß'],['Rezension','Besprechung'],['Tendenz','Entwicklungsrichtung']
+];
+
+/* Indirekte Rede: [Einleitung, direkte Rede, richtig, falsch (Konj. II/würde), falsch (Indikativ/Pronomen)] */
+const INDI = [
+ ['Ich fragte Molly','Brauchst du Hilfe?','Ich fragte Molly, ob sie Hilfe brauche.','Ich fragte Molly, ob sie Hilfe brauchte.','Ich fragte Molly, ob du Hilfe brauchst.'],
+ ['Anna Klaft sagt','Wenn das Verhalten der Menschen so bleibt, wird der Stromverbrauch steigen.','Anna Klaft sagt, wenn das Verhalten der Menschen so bleibe, werde der Stromverbrauch steigen.','Anna Klaft sagt, wenn das Verhalten der Menschen so bliebe, würde der Stromverbrauch steigen.','Anna Klaft sagt, wenn das Verhalten der Menschen so bleibt, wird der Stromverbrauch steigen.'],
+ ['Anne Kaulfuß fragt','Wie kann man dieser Fläche genug abringen?','Anne Kaulfuß fragt, wie man dieser Fläche genug abringen könne.','Anne Kaulfuß fragt, wie man dieser Fläche genug abringen könnte.','Anne Kaulfuß fragt, wie kann man dieser Fläche genug abringen.'],
+ ['Der Kinobesitzer fragte mich','Bist du bereit, in die Welt der Filme einzutauchen?','Der Kinobesitzer fragte mich, ob ich bereit sei, in die Welt der Filme einzutauchen.','Der Kinobesitzer fragte mich, ob ich bereit wäre, in die Welt der Filme einzutauchen.','Der Kinobesitzer fragte mich, ob du bereit bist, in die Welt der Filme einzutauchen.'],
+ ['Er fragte ihn','Ist vom Reichtum noch etwas vorhanden?','Er fragte ihn, ob vom Reichtum noch etwas vorhanden sei.','Er fragte ihn, ob vom Reichtum noch etwas vorhanden wäre.','Er fragte ihn, ist vom Reichtum noch etwas vorhanden.'],
+ ['Er sagt','Ich stehe Menschen mit Rat und Tat zur Seite.','Er sagt, er stehe Menschen mit Rat und Tat zur Seite.','Er sagt, er würde Menschen mit Rat und Tat zur Seite stehen.','Er sagt, ich stehe Menschen mit Rat und Tat zur Seite.'],
+ ['Die Ärztin sagt','Der Patient muss sich schonen.','Die Ärztin sagt, der Patient müsse sich schonen.','Die Ärztin sagt, der Patient müsste sich schonen.','Die Ärztin sagt, der Patient muss sich schonen.'],
+ ['Der Bürgermeister betont','Die Stadt hat kein Geld für neue Radwege.','Der Bürgermeister betont, die Stadt habe kein Geld für neue Radwege.','Der Bürgermeister betont, die Stadt hätte kein Geld für neue Radwege.','Der Bürgermeister betont, die Stadt hat kein Geld für neue Radwege.'],
+ ['Die Schülerin fragt','Wann beginnt die Prüfung?','Die Schülerin fragt, wann die Prüfung beginne.','Die Schülerin fragt, wann die Prüfung beginnen würde.','Die Schülerin fragt, wann beginnt die Prüfung.'],
+ ['Der Forscher erklärt','Das Eis an den Polen schmilzt immer schneller.','Der Forscher erklärt, das Eis an den Polen schmelze immer schneller.','Der Forscher erklärt, das Eis an den Polen würde immer schneller schmelzen.','Der Forscher erklärt, das Eis an den Polen schmilzt immer schneller.'],
+ ['Die Autorin behauptet','Ordnung wird überschätzt.','Die Autorin behauptet, Ordnung werde überschätzt.','Die Autorin behauptet, Ordnung würde überschätzt.','Die Autorin behauptet, Ordnung wird überschätzt.'],
+ ['Mein Freund sagt zu mir','Ich habe deine Nachricht nicht bekommen.','Mein Freund sagt zu mir, er habe meine Nachricht nicht bekommen.','Mein Freund sagt zu mir, er hätte meine Nachricht nicht bekommen.','Mein Freund sagt zu mir, er habe deine Nachricht nicht bekommen.'],
+ ['Die Lehrerin fragt Tim','Hast du die Aufgabe verstanden?','Die Lehrerin fragt Tim, ob er die Aufgabe verstanden habe.','Die Lehrerin fragt Tim, ob er die Aufgabe verstanden hätte.','Die Lehrerin fragt Tim, ob du die Aufgabe verstanden hast.'],
+ ['Der Bahnsprecher teilt mit','Der Zug fällt wegen eines Streiks aus.','Der Bahnsprecher teilt mit, der Zug falle wegen eines Streiks aus.','Der Bahnsprecher teilt mit, der Zug würde wegen eines Streiks ausfallen.','Der Bahnsprecher teilt mit, der Zug fällt wegen eines Streiks aus.'],
+ ['Die Politikerin verspricht','Ich werde mich um das Problem kümmern.','Die Politikerin verspricht, sie werde sich um das Problem kümmern.','Die Politikerin verspricht, sie würde sich um das Problem kümmern.','Die Politikerin verspricht, ich werde mich um das Problem kümmern.'],
+ ['Der Kunde beschwert sich','Das Gerät funktioniert seit dem ersten Tag nicht.','Der Kunde beschwert sich, das Gerät funktioniere seit dem ersten Tag nicht.','Der Kunde beschwert sich, das Gerät würde seit dem ersten Tag nicht funktionieren.','Der Kunde beschwert sich, das Gerät funktioniert seit dem ersten Tag nicht.'],
+ ['Die Verkäuferin fragt den Kunden','Kann ich Ihnen helfen?','Die Verkäuferin fragt den Kunden, ob sie ihm helfen könne.','Die Verkäuferin fragt den Kunden, ob sie ihm helfen könnte.','Die Verkäuferin fragt den Kunden, ob ich Ihnen helfen kann.'],
+ ['Der Trainer sagt','Die Mannschaft ist gut vorbereitet.','Der Trainer sagt, die Mannschaft sei gut vorbereitet.','Der Trainer sagt, die Mannschaft wäre gut vorbereitet.','Der Trainer sagt, die Mannschaft ist gut vorbereitet.'],
+ ['Sie fragt ihren Bruder','Warum kommst du so spät?','Sie fragt ihren Bruder, warum er so spät komme.','Sie fragt ihren Bruder, warum er so spät käme.','Sie fragt ihren Bruder, warum kommst du so spät.'],
+ ['Der Reporter berichtet','Die Feuerwehr hat den Brand schnell gelöscht.','Der Reporter berichtet, die Feuerwehr habe den Brand schnell gelöscht.','Der Reporter berichtet, die Feuerwehr hätte den Brand schnell gelöscht.','Der Reporter berichtet, die Feuerwehr hat den Brand schnell gelöscht.']
+];
+/* Indirekte → direkte Rede: [indirekt, richtig, falsch, falsch] */
+const DIREKT = [
+ ['Die Autorin merkt an, dass viele große Denker Chaoten gewesen seien.','Die Autorin merkt an: „Viele große Denker waren Chaoten.“','Die Autorin merkt an: „Viele große Denker seien Chaoten gewesen.“','Die Autorin merkt an: „Viele große Denker wären Chaoten.“'],
+ ['Der Schulleiter sagt, er werde die AG genehmigen.','Der Schulleiter sagt: „Ich werde die AG genehmigen.“','Der Schulleiter sagt: „Er werde die AG genehmigen.“','Der Schulleiter sagt: „Ich würde die AG genehmigen.“'],
+ ['Lena fragt, ob ich morgen Zeit habe.','Lena fragt: „Hast du morgen Zeit?“','Lena fragt: „Habe ich morgen Zeit?“','Lena fragt: „Ob du morgen Zeit hast?“'],
+ ['Der Kollege behauptet, er sei krank gewesen.','Der Kollege behauptet: „Ich war krank.“','Der Kollege behauptet: „Er war krank.“','Der Kollege behauptet: „Ich sei krank gewesen.“']
+];
+
+/* Modus: [Satz, Modus] */
+const MODI = ['Indikativ','Konjunktiv I','Konjunktiv II','Imperativ'];
+const MODUS = [
+ ['Die KI böte in den Autos mehr Sicherheit.','Konjunktiv II'],['Verfolge die Flugroute auf dem Monitor.','Imperativ'],['Ein Volocity braucht keinen Piloten.','Indikativ'],
+ ['Er sagt, er habe keine Zeit.','Konjunktiv I'],['Wenn ich Zeit hätte, käme ich mit.','Konjunktiv II'],['Lies den Text genau!','Imperativ'],
+ ['Die Ministerin erklärte, das Gesetz sei notwendig.','Konjunktiv I'],['Sie wäre gern Ärztin geworden.','Konjunktiv II'],['Der Zug kommt pünktlich an.','Indikativ'],
+ ['Bringt bitte eure Bücher mit!','Imperativ'],['Laut Bericht werde die Brücke erst 2028 fertig.','Konjunktiv I'],['An deiner Stelle würde ich das Angebot annehmen.','Konjunktiv II'],
+ ['Die Firma hat neue Stellen geschaffen.','Indikativ'],['Hilf mir bitte beim Tragen!','Imperativ'],['Der Sprecher betonte, man könne nichts versprechen.','Konjunktiv I'],
+ ['Hätte er doch nur früher angerufen!','Konjunktiv II'],['Wir lernen jeden Abend für die Prüfung.','Indikativ'],['Seien Sie bitte pünktlich!','Imperativ'],
+ ['Sie behauptet, sie sei krank gewesen.','Konjunktiv I'],['Mit mehr Geld könnte die Schule renoviert werden.','Konjunktiv II'],['Das Konzert fand im Freien statt.','Indikativ'],
+ ['Gib nicht auf!','Imperativ'],['Er fragte, ob sie mitkomme.','Konjunktiv I'],['Ohne Handy wäre ihr Alltag schwieriger.','Konjunktiv II']
+];
+
+/* Modalverben: [Ausgangssatz, Vorlage mit {M}, Person 1–6] */
+const MODV = {
+ Notwendigkeit:['muss','musst','muss','müssen','müsst','müssen'],
+ Erlaubnis:['darf','darfst','darf','dürfen','dürft','dürfen'],
+ Wunsch:['möchte','möchtest','möchte','möchten','möchtet','möchten'],
+ Möglichkeit:['kann','kannst','kann','können','könnt','können']
+};
+const MODAL = [
+ ['Ich steige ein.','Ich {M} einsteigen.',1],['Ich räume meinen Kleiderschrank ein.','Ich {M} meinen Kleiderschrank einräumen.',1],
+ ['In den Voloports kauft man ein Ticket.','In den Voloports {M} man ein Ticket kaufen.',3],['Du gibst das Formular bis Freitag ab.','Du {M} das Formular bis Freitag abgeben.',2],
+ ['Die Schüler verlassen das Gebäude.','Die Schüler {M} das Gebäude verlassen.',6],['Wir sprechen mit der Schulleitung.','Wir {M} mit der Schulleitung sprechen.',4],
+ ['Sie fährt morgen nach Hamburg.','Sie {M} morgen nach Hamburg fahren.',3],['Ihr nehmt am Projekt teil.','Ihr {M} am Projekt teilnehmen.',5],
+ ['Er spielt jetzt Klavier.','Er {M} jetzt Klavier spielen.',3],['Man trennt den Müll.','Man {M} den Müll trennen.',3],
+ ['Ich bewerbe mich um den Ausbildungsplatz.','Ich {M} mich um den Ausbildungsplatz bewerben.',1],['Die Besucher fotografieren im Museum.','Die Besucher {M} im Museum fotografieren.',6]
+];
+
+/* Aktiv → Passiv: [Aktiv, Passiv richtig, falsch, falsch]; Passiv → Aktiv: [Passiv, Aktiv richtig, falsch, falsch] */
+const PASS = [
+ ['Die Klimaaktivisten blockieren den Straßenverkehr.','Der Straßenverkehr wird von den Klimaaktivisten blockiert.','Der Straßenverkehr werden von den Klimaaktivisten blockiert.','Den Straßenverkehr wird von den Klimaaktivisten blockiert.'],
+ ['Ich muss noch das Auto zurückbringen.','Das Auto muss noch zurückgebracht werden.','Das Auto muss noch zurückgebracht worden.','Das Auto wird noch zurückbringen müssen.'],
+ ['Ein Unternehmen stellte Burak ein.','Burak wurde von einem Unternehmen eingestellt.','Burak wird von einem Unternehmen eingestellt.','Burak wurde von einem Unternehmen einstellt.'],
+ ['Die Tochter befolgt die Regeln nur unter Protest.','Die Regeln werden von der Tochter nur unter Protest befolgt.','Die Regeln wird von der Tochter nur unter Protest befolgt.','Die Regeln werden von der Tochter nur unter Protest befolgen.'],
+ ['Die Stadt saniert die alte Schwimmhalle.','Die alte Schwimmhalle wird von der Stadt saniert.','Die alte Schwimmhalle wurde von der Stadt saniert werden.','Die alte Schwimmhalle wird von der Stadt sanieren.'],
+ ['Der Verein hat das Fest organisiert.','Das Fest ist vom Verein organisiert worden.','Das Fest ist vom Verein organisiert geworden.','Das Fest hat vom Verein organisiert worden.'],
+ ['Die Polizei wird den Fall untersuchen.','Der Fall wird von der Polizei untersucht werden.','Der Fall wird von der Polizei untersuchen.','Der Fall wurde von der Polizei untersucht werden.'],
+ ['Man kann das Problem lösen.','Das Problem kann gelöst werden.','Das Problem kann lösen werden.','Das Problem wird gelöst können.'],
+ ['Viele Menschen nutzen das Internet täglich.','Das Internet wird von vielen Menschen täglich genutzt.','Das Internet wird von viele Menschen täglich genutzt.','Das Internet werden von vielen Menschen täglich genutzt.'],
+ ['Die Firma lieferte die Waren pünktlich.','Die Waren wurden von der Firma pünktlich geliefert.','Die Waren werden von der Firma pünktlich geliefert.','Die Waren wurde von der Firma pünktlich geliefert.'],
+ ['Die Jury bewertet die Beiträge.','Die Beiträge werden von der Jury bewertet.','Die Beiträge wird von der Jury bewertet.','Die Beiträge werden von der Jury bewerten.'],
+ ['Der Hausmeister hatte die Tür abgeschlossen.','Die Tür war vom Hausmeister abgeschlossen worden.','Die Tür ist vom Hausmeister abgeschlossen worden.','Die Tür hatte vom Hausmeister abgeschlossen worden.']
+];
+const PASSA = [
+ ['Burak wurde von einem Unternehmen eingestellt.','Ein Unternehmen stellte Burak ein.','Ein Unternehmen stellt Burak ein.','Burak stellte ein Unternehmen ein.'],
+ ['Die Regeln werden von der Tochter nur unter Protest befolgt.','Die Tochter befolgt die Regeln nur unter Protest.','Die Tochter befolgte die Regeln nur unter Protest.','Die Regeln befolgen die Tochter nur unter Protest.'],
+ ['Der Antrag wurde vom Schulleiter genehmigt.','Der Schulleiter genehmigte den Antrag.','Der Schulleiter genehmigt den Antrag.','Den Schulleiter genehmigte der Antrag.'],
+ ['Die Brücke wird von einer Baufirma erneuert.','Eine Baufirma erneuert die Brücke.','Eine Baufirma erneuerte die Brücke.','Die Brücke erneuert eine Baufirma.'],
+ ['Das Rathaus wurde von vielen Touristen besucht.','Viele Touristen besuchten das Rathaus.','Viele Touristen besuchen das Rathaus.','Das Rathaus besuchte viele Touristen.'],
+ ['Der Täter ist von der Polizei gefasst worden.','Die Polizei hat den Täter gefasst.','Die Polizei fasste den Täter.','Die Polizei hat den Täter gefasst worden.']
+];
+
+/* Zeitverhältnis: [Satz, g = Gleichzeitigkeit / v = Vor- bzw. Nachzeitigkeit, Erklärung] */
+const ZVH = [
+ ['Sobald ich mich gesetzt hatte, ging es los.','v','Erst setzen, dann geht es los: Plusquamperfekt im Nebensatz.'],
+ ['Ich behalte das im Kopf, während ich auf weitere Hinweise warte.','g','„während“: beides geschieht zur selben Zeit.'],
+ ['Ich aß ein Softeis, während das Mädchen die Straße entlangfuhr.','g','„während“ + gleiche Zeitform: gleichzeitig.'],
+ ['Nachdem ich aufgestanden war, streckte ich meine Hand aus.','v','„nachdem“ + Plusquamperfekt: vorher.'],
+ ['Nachdem er die Lehre absolviert hatte, ging er nach Halle.','v','„nachdem“ + Plusquamperfekt: erst die Lehre, dann Halle.'],
+ ['Als der Film begann, wurde es still im Saal.','g','„als“ + gleiche Zeitform: im selben Moment.'],
+ ['Bevor wir losfahren, tanken wir.','v','„bevor“: Das Tanken geschieht vorher, das Losfahren danach.'],
+ ['Solange es regnet, bleiben wir drinnen.','g','„solange“: beides dauert gleich lang.'],
+ ['Kaum hatte sie aufgelegt, klingelte das Telefon erneut.','v','Plusquamperfekt: erst auflegen, dann klingeln.'],
+ ['Während die Eltern arbeiten, sind die Kinder in der Kita.','g','„während“: zur selben Zeit.'],
+ ['Ehe er antworten konnte, war sie schon weg.','v','„ehe“ (= bevor): nicht gleichzeitig.'],
+ ['Wenn ich Musik höre, kann ich mich besser konzentrieren.','g','„wenn“ + gleiche Zeitform: zur selben Zeit.'],
+ ['Nachdem wir gegessen haben, gehen wir spazieren.','v','„nachdem“ + Perfekt: erst essen, dann gehen.'],
+ ['Indem er laut liest, übt er die Aussprache.','g','„indem“: das eine geschieht durch das andere, gleichzeitig.'],
+ ['Bis der Bus kommt, warten wir hier.','v','„bis“: Das Warten endet, wenn der Bus kommt – nicht gleichzeitig.'],
+ ['Seitdem sie in Berlin wohnt, fährt sie kein Auto mehr.','g','„seitdem“ + gleiche Zeitform: beides dauert bis heute an.']
+];
+
+/* Teilsätze: Segmente mit |H (Hauptsatz) oder |N (Nebensatz) */
+const TSATZ = [
+ ['Ich sah Palmen,|H','die sich im Wind wiegten,|N','ich sah einen Sandstrand,|H','und natürlich sah ich das Meer.|H'],
+ ['Ich war achtzehn,|H','als ich anfing,|N','und ich wusste nichts.|H'],
+ ['Der zweite Typ wirkte kleiner,|H','das Haar fiel ihm ins Gesicht,|H','sodass davon kaum etwas zu erkennen war.|N'],
+ ['Weil der Zug ausfiel,|N','kam sie zu spät,|H','obwohl sie früh losgegangen war.|N'],
+ ['Er wusste nicht,|H','ob er bleiben sollte,|N','denn es war schon spät.|H'],
+ ['Sie lachte,|H','aber ihre Augen blieben ernst.|H'],
+ ['Als es dunkel wurde,|N','machten wir ein Feuer,|H','das bis Mitternacht brannte.|N'],
+ ['Ich rief sie an,|H','damit sie sich keine Sorgen machte.|N'],
+ ['Es regnete,|H','deshalb blieben wir zu Hause.|H'],
+ ['Dass er kommt,|N','glaube ich nicht.|H'],
+ ['Wir warteten,|H','bis der Regen nachließ,|N','dann gingen wir los.|H'],
+ ['Die Stadt plant neue Radwege,|H','weil immer mehr Menschen Fahrrad fahren.|N']
+];
+
+/* Wortart von der/die/das: [Satz mit {Wort}, a/r/d, Bezugswort oder ''] */
+const WART = [
+ ['Er glaubt an {die} Macht von Avocados.','a','Macht'],['Sie will in den Jahren, {die} ihr noch bleiben, etwas erleben.','r','Jahren'],
+ ['Es gibt eine Fliege. {Die} wird bei Hitze aktiv.','d','Fliege'],['So heißt das kleine Unternehmen, {das} sie gegründet hat.','r','Unternehmen'],
+ ['So heißt {das} kleine Unternehmen, das sie gegründet hat.','a','Unternehmen'],['Jedes Selfie, {das} gepostet wird, macht den Planeten wärmer.','r','Selfie'],
+ ['{Das} ist ein Datenverbrauch, der nicht nötig ist.','d',''],['Das ist ein Datenverbrauch, {der} nicht nötig ist.','r','Datenverbrauch'],
+ ['{Den} Kunden kostet das Video nichts.','a','Kunden'],['In diesem Fall ist {das} Ökostrom.','d',''],
+ ['Da stand die Kiste, {die} die Fotos enthielt.','r','Kiste'],['Da stand die Kiste, die {die} Fotos enthielt.','a','Fotos'],
+ ['Kennst du den Mann dort? {Den} habe ich schon mal gesehen.','d','Mann'],['Der Film, {den} wir gesehen haben, war spannend.','r','Film'],
+ ['Wir sprachen mit {der} Nachbarin über den Lärm.','a','Nachbarin'],['Die Nachbarin, {der} wir geholfen haben, bedankte sich.','r','Nachbarin'],
+ ['Frag doch Tom! {Der} weiß das bestimmt.','d','Tom'],['{Die} Jugendlichen gründeten einen Verein.','a','Jugendlichen'],
+ ['Das sind die Jugendlichen, {die} den Verein gegründet haben.','r','Jugendlichen'],['Ich mag diese Jacke. {Die} nehme ich.','d','Jacke'],
+ ['Er kaufte {das} Fahrrad, das am billigsten war.','a','Fahrrad'],['Er kaufte das Fahrrad, {das} am billigsten war.','r','Fahrrad']
+];
+const WTYP = { a:'Artikel', r:'Relativpronomen', d:'Demonstrativpronomen' };
+
+/* Sprachliche Mittel: [Beispiel, Mittel] */
+const MITTEL = ['Ellipse','Anapher','Personifikation','Alliteration','Vergleich','Metapher'];
+const STILM = [
+ ['Definitiv nach außen hörbar.','Ellipse'],['Atlantik. Oder Karibik.','Ellipse'],['Fingerübungen am Klavier.','Ellipse'],['Offensichtlich der Lieblingssohn.','Ellipse'],
+ ['Von wegen!','Ellipse'],['Und Kinderspielzeug.','Ellipse'],['Alles nur Ausreden.','Ellipse'],['Kein Wort mehr.','Ellipse'],
+ ['Ich höre Schritte. Ich höre das Knarzen von Holz.','Anapher'],['Der Anfang war ein Song. Der Anfang waren große Pläne.','Anapher'],
+ ['Ich klopfte an die Holztür, ich klopfte nochmal.','Anapher'],['Es gab Tage, da wurden nur Pommes bestellt. Es gab auch andere.','Anapher'],['Wir wollen Frieden. Wir wollen Freiheit.','Anapher'],
+ ['Mein Stock hilft mir.','Personifikation'],['Die Autobahn schneidet das Grün in zwei Teile.','Personifikation'],['Der Teppich schluckte einen Großteil des Nachklangs.','Personifikation'],
+ ['Die Fritteuse zischte erschöpft auf.','Personifikation'],['Die Mayonnaise ließ ihn nicht los.','Personifikation'],['Der Wind flüsterte in den Bäumen.','Personifikation'],['Die Stadt schläft noch.','Personifikation'],
+ ['Tills Lieblingsspeise sind warme Wiener Würstchen.','Alliteration'],['Er kredenzt Cracker, Kekse und Karotten.','Alliteration'],['Alle vier zuckten zusammen.','Alliteration'],
+ ['Milch macht müde Männer munter.','Alliteration'],['Sie kamen mit Kind und Kegel.','Alliteration'],
+ ['Ich marschiere wie ein Soldat die Treppe hinunter.','Vergleich'],['Es war, als ob ich träumte.','Vergleich'],['Es klang so sauber wie in einem Tonstudio.','Vergleich'],
+ ['Er war einen Kopf größer als ich.','Vergleich'],['Er war so gut gelaunt wie Tony, der Tiger.','Vergleich'],['Das Gemüse war weniger beliebt als das Gebäck.','Vergleich'],['Sie ist stark wie ein Bär.','Vergleich'],
+ ['Die Gäste überfluteten mit ihren Kindern die Badestelle.','Metapher'],['Ihr rechtes Ohr glüht.','Metapher'],['Dann tauchte er in Paulas Duft ein.','Metapher'],
+ ['Treppenstufen sind kleine Weg-Häppchen.','Metapher'],['Gewitter sind ein Feuerwerk der Natur.','Metapher'],['Ich ließ den Satz in der Luft hängen.','Metapher'],['Sie hat ein Herz aus Stein.','Metapher']
+];
+const STILE = {
+ Ellipse:'<b>Ellipse</b>: ein unvollständiger Satz – Subjekt oder Prädikat fehlen.',
+ Anapher:'<b>Anapher</b>: Mehrere Sätze oder Satzteile beginnen mit demselben Wort.',
+ Personifikation:'<b>Personifikation</b>: Dinge oder Tiere handeln oder fühlen wie Menschen.',
+ Alliteration:'<b>Alliteration</b>: Mehrere Wörter hintereinander beginnen mit demselben Laut.',
+ Vergleich:'<b>Vergleich</b>: Zwei Dinge werden mit <i>wie, als, als ob</i> verglichen.',
+ Metapher:'<b>Metapher</b>: ein Wort im übertragenen Sinn, ohne <i>wie</i> – ein sprachliches Bild.'
+};
+
+/* Redewendungen: [Wendung, Bedeutung, falsch, falsch] */
+const RW = [
+ ['jemanden vor den Kopf stoßen','jemanden kränken','jemanden heftig anrempeln','jemanden auf eine Idee bringen'],
+ ['die Karriere an den Nagel hängen','die Karriere aufgeben','die Karriere sorgfältig planen','mit der Karriere prahlen'],
+ ['sich etwas abschminken können','etwas aufgeben müssen, weil es nicht klappt','sich etwas gut merken','sich für etwas zurechtmachen'],
+ ['keine Rolle spielen','unwichtig sein','nicht mitspielen dürfen','keine Aufgabe bekommen'],
+ ['für etwas die Hand ins Feuer legen','für etwas garantieren','sich bei etwas verletzen','etwas heimlich tun'],
+ ['jemandem über den Kopf wachsen','von jemandem nicht mehr bewältigt werden','größer als jemand werden','jemanden stolz machen'],
+ ['jemandem ein Rätsel sein','für jemanden unerklärlich sein','jemandem Spaß machen','für jemanden leicht sein'],
+ ['jemandem mit Rat und Tat zur Seite stehen','jemanden unterstützen','jemanden beobachten','jemandem Befehle geben'],
+ ['den Kürzeren ziehen','benachteiligt werden, verlieren','sich beeilen','einen Weg abkürzen'],
+ ['einer Sache auf den Grund gehen','etwas genau untersuchen','tauchen gehen','eine Sache aufgeben'],
+ ['ins Fettnäpfchen treten','sich ungeschickt äußern und jemanden verärgern','zu viel essen','auf einer Feier ausrutschen'],
+ ['den Nagel auf den Kopf treffen','genau das Richtige sagen','handwerklich geschickt sein','jemanden verletzen'],
+ ['auf dem Holzweg sein','sich irren','im Wald spazieren gehen','auf dem richtigen Weg sein'],
+ ['jemandem reinen Wein einschenken','jemandem die Wahrheit sagen','jemanden zum Essen einladen','jemanden betrunken machen'],
+ ['die Ohren steif halten','durchhalten','gut zuhören','nichts hören wollen'],
+ ['unter vier Augen','vertraulich, ohne Zuhörer','mit Brille','sehr genau'],
+ ['etwas auf die lange Bank schieben','etwas hinauszögern','etwas wegräumen','sich ausruhen'],
+ ['Tomaten auf den Augen haben','etwas Offensichtliches nicht bemerken','sehr müde sein','sich gesund ernähren'],
+ ['aus allen Wolken fallen','völlig überrascht sein','stolpern','vor sich hin träumen'],
+ ['einen kühlen Kopf bewahren','ruhig und überlegt bleiben','sich vor Kälte schützen','sich erkälten'],
+ ['jemandem den Rücken stärken','jemanden unterstützen','jemanden massieren','jemanden zurückweisen'],
+ ['über den eigenen Schatten springen','sich überwinden','sehr sportlich sein','sich selbst überschätzen'],
+ ['etwas unter den Teppich kehren','etwas verheimlichen','gründlich putzen','etwas verschenken'],
+ ['jemandem die Daumen drücken','jemandem Glück wünschen','jemanden festhalten','jemanden bedrohen']
+];
+
+/* Synonym im Satz: [Satz mit [Wort], Synonym, falsch, falsch] */
+const SYN = [
+ ['Anne zieht das Netz [behutsam] zur Seite.','vorsichtig','schnell','kräftig'],
+ ['Das Smartphone [toppt] alles.','übertrifft','erreicht','ersetzt'],
+ ['Er reagiert [verstimmt].','verärgert','falsch gestimmt','erleichtert'],
+ ['Das Klavier klingt [verstimmt].','falsch gestimmt','verärgert','leise'],
+ ['Er bewahrt einen [kühlen] Kopf.','ruhigen','kalten','klugen'],
+ ['Bei der [kühlen] Witterung kann er nicht bauen.','kalten','ruhigen','feuchten'],
+ ['Mein Vater [beäugt] das Regal.','betrachtet misstrauisch','baut auf','lobt'],
+ ['Er denkt an seine [verflossene] Geliebte.','frühere','verstorbene','vergessene'],
+ ['Ich betrachte [verstohlen] ihre Haare.','heimlich','ständig','bewundernd'],
+ ['Sie [schlurfen] durch die Wohnung.','gehen schwerfällig','sausen','spazieren gemütlich'],
+ ['Sie hatte schon einige Gäste [verprellt].','verärgert','verzückt','eingeengt'],
+ ['Sie hat den Roman [verschlungen].','mit Begeisterung gelesen','aufgegessen','weggeworfen'],
+ ['Über sein Leben gibt es viele [Anekdoten].','Geschichten','Schlagzeilen','Geheimnisse'],
+ ['Das T-Shirt riecht [streng].','unangenehm','gut','frisch'],
+ ['Die Lehrerin ist sehr [streng].','strikt','unangenehm','nachsichtig'],
+ ['Der Plan ist [umstritten].','strittig','beliebt','geheim'],
+ ['Die Ergebnisse sind [eindeutig].','klar','zweifelhaft','vorläufig'],
+ ['Er äußerte sich nur [vage].','ungenau','deutlich','laut'],
+ ['Das Projekt ist [gescheitert].','misslungen','gelungen','beendet'],
+ ['Die Ärztin [schildert] den Fall.','beschreibt','beurteilt','verschweigt'],
+ ['Viele Jugendliche sind [unentschlossen].','unsicher','entschieden','gleichgültig'],
+ ['Die Preise sind [enorm] gestiegen.','stark','leicht','plötzlich']
+];
+/* Synonym oder Antonym: [Bezugswort, Kandidat, S/A] */
+const SYNANT = [
+ ['Unbekümmertheit','Sorglosigkeit','S'],['Unbekümmertheit','Sorgfältigkeit','A'],['Unbekümmertheit','Naivität','S'],
+ ['großzügig','geizig','A'],['großzügig','freigebig','S'],['mutig','feige','A'],['mutig','tapfer','S'],
+ ['Zustimmung','Ablehnung','A'],['Zustimmung','Einverständnis','S'],['vorsichtig','leichtsinnig','A'],['vorsichtig','behutsam','S'],
+ ['selten','häufig','A'],['selten','rar','S'],['Erfolg','Misserfolg','A'],['Fortschritt','Rückschritt','A'],['maximal','minimal','A'],
+ ['zunehmen','abnehmen','A'],['zunehmen','wachsen','S'],['nachlässig','gründlich','A'],['nachlässig','schlampig','S']
+];
+
+/* Standardsprache: [Satz, umgangssprachliches Wort, Standard, falsch, falsch] */
+const STD = [
+ ['Die Jeans sitzen knalleng.','knalleng','sehr eng','krass eng','super eng'],
+ ['Mein Geschäft ist jetzt futsch.','futsch','verloren','hinüber','im Eimer'],
+ ['Maserati gibt manchmal pampige Antworten.','pampige','unfreundliche','patzige','motzige'],
+ ['Das zahlt sich eh nicht aus.','eh','ohnehin','echt','halt'],
+ ['Der Film war echt öde.','echt öde','sehr langweilig','voll lahm','total öde'],
+ ['Ich hab keinen Bock auf Sport.','keinen Bock','keine Lust','null Bock','keinen Nerv'],
+ ['Die Klamotten sind ziemlich teuer.','Klamotten','Kleidungsstücke','Fummel','Lumpen'],
+ ['Der Typ da drüben ist mein Chef.','Typ','Mann','Kerl','Macker'],
+ ['Er hat die Prüfung verhauen.','verhauen','nicht bestanden','vergeigt','versemmelt'],
+ ['Sie hat sich mega gefreut.','mega','sehr','voll','total'],
+ ['Das kostet einen Haufen Kohle.','einen Haufen Kohle','viel Geld','eine Menge Knete','echt viel Asche'],
+ ['Er ist sauer auf seinen Bruder.','sauer','verärgert','stinkig','angefressen'],
+ ['Die Party war der Hammer.','der Hammer','großartig','der Knaller','mega'],
+ ['Ich hab den Termin voll verpeilt.','verpeilt','vergessen','verschwitzt','verpennt'],
+ ['Er hat sich die Pizza reingezogen.','reingezogen','gegessen','reingepfiffen','verdrückt'],
+ ['Das Handy ist im Eimer.','im Eimer','kaputt','hinüber','futsch'],
+ ['Wir haben uns total abgehetzt.','total abgehetzt','sehr beeilt','voll gestresst','mega gerannt'],
+ ['Die Nahrungssuche ist voll hart.','voll hart','sehr mühsam','krass schwer','echt hart']
+];
+
+/* Wortbildung */
+const KOMPW = [ /* Kompositum → Wortgruppe */
+ ['Zufallsentdeckung','Entdeckung, die zufällig gemacht wird','Zufall, der etwas entdeckt','Entdecker, der zufällig da ist'],
+ ['Protestgruppe','Gruppe, die protestiert','Protest gegen eine Gruppe','Gruppe, gegen die protestiert wird'],
+ ['Eishersteller','Hersteller, der Eis herstellt','Eis, das hergestellt wird','Hersteller aus Eis'],
+ ['Lebensmittelverschwendung','Verschwendung von Lebensmitteln','Lebensmittel, die verschwenden','Verschwendung, die lebt'],
+ ['Fahrradweg','Weg für Fahrräder','Fahrrad, das auf dem Weg steht','Weg aus Fahrrädern'],
+ ['Holzhaus','Haus aus Holz','Holz aus einem Haus','Haus für Holz'],
+ ['Rechenzentrum','Zentrum, in dem gerechnet wird','Rechnung über ein Zentrum','Zentrum, das gerechnet wird'],
+ ['Schneckentempo','so langsam wie eine Schnecke','so schnell wie eine Schnecke','Tempo, das eine Schnecke misst']
+];
+const WGRK = [ /* Wortgruppe → Kompositum */
+ ['Haus, in dem Pflanzen heranwachsen','Gewächshaus','Hausgewächs','Wachstumshaus'],
+ ['Arbeit, die mit der Hand verrichtet wird','Handarbeit','Arbeitshand','Handwerker'],
+ ['Zeit, in der man arbeitet','Arbeitszeit','Zeitarbeit','Arbeitszeitung'],
+ ['Schrank für Kleider','Kleiderschrank','Schrankkleider','Kleidungsschrankwand'],
+ ['Strom, der aus Daten besteht','Datenstrom','Stromdaten','Datenstromnetz'],
+ ['Tisch im Wohnzimmer','Wohnzimmertisch','Tischwohnzimmer','Zimmertischwohnung']
+];
+const ABLKOMP = [ /* [Wort, Ableitung/Kompositum, Begründung] */
+ ['Wohnzimmertisch','Kompositum','wohnen + Zimmer + Tisch: aus selbstständigen Wörtern zusammengesetzt.'],
+ ['theoretisch','Ableitung','Theorie + Suffix -isch.'],['Freundschaft','Ableitung','Freund + Suffix -schaft.'],['Haustür','Kompositum','Haus + Tür.'],
+ ['Schönheit','Ableitung','schön + Suffix -heit.'],['Datenstrom','Kompositum','Daten + Strom.'],['erklärbar','Ableitung','erklären + Suffix -bar.'],
+ ['Klimaaktivist','Kompositum','Klima + Aktivist.'],['Unordnung','Ableitung','Präfix un- + Ordnung.'],['Kleiderschrank','Kompositum','Kleider + Schrank.'],
+ ['Erkenntnis','Ableitung','erkennen + Suffix -nis.'],['Lebensmittel','Kompositum','Leben + Mittel (mit Fugen-s).'],['nachhaltig','Ableitung','Nachhalt + Suffix -ig.'],
+ ['Sonnenbrille','Kompositum','Sonne + Brille.']
+];
+const STAMM = [ /* [Ausgangswort, gesuchte Wortart, richtig, falsch, falsch] */
+ ['Verbraucher','Verb','verbrauchen','Verbrauch','verbraucht'],['trocken','Nomen','Trockenheit','trocknen','getrocknet'],
+ ['trocken','Verb','trocknen','Trockenheit','Trockner'],['wirtschaften','Nomen','Wirtschaft','wirtschaftlich','bewirtschaftet'],
+ ['wirtschaften','Adjektiv','wirtschaftlich','Wirtschaft','Wirt'],['profitabel','Nomen','Profit','profitieren','profitabler'],
+ ['profitabel','Verb','profitieren','Profit','profitlich'],['freuen','Nomen','Freude','freudig','erfreuen'],
+ ['freuen','Adjektiv','freudig','Freude','erfreuen'],['Erkenntnis','Verb','erkennen','erkennbar','kennen'],
+ ['Erkenntnis','Adjektiv','erkennbar','erkennen','Kenntnis'],['Gefahr','Adjektiv','gefährlich','gefährden','Gefährte'],
+ ['Gefahr','Verb','gefährden','gefährlich','fahren'],['kritisieren','Nomen','Kritik','kritisch','kritisiert'],
+ ['kritisieren','Adjektiv','kritisch','Kritik','kritisiert'],['Bewegung','Adjektiv','beweglich','bewegen','Weg'],
+ ['verantworten','Nomen','Verantwortung','verantwortlich','Antwort'],['verantworten','Adjektiv','verantwortlich','Verantwortung','antworten'],
+ ['sicher','Nomen','Sicherheit','sichern','versichert'],['Nutzen','Adjektiv','nützlich','nutzen','Nutzer']
+];
+
+/* Nominalisierung auflösen: [Satz, richtig, falsch, falsch] */
+const NOMI = [
+ ['Sie macht sich ans Eintippen der Nummer.','Sie beginnt, die Nummer einzutippen.','Sie macht sich an das Eintippen der Nummer.','Sie macht sich an die eingetippte Nummer.'],
+ ['Ich konnte das Üben der anderen hören.','Ich konnte hören, wie die anderen übten.','Ich konnte die Übung der anderen hören.','Ich konnte das Geübte der anderen hören.'],
+ ['Die Männer begannen mit dem Aufbauen der Möbel.','Die Männer begannen, die Möbel aufzubauen.','Die Männer begannen mit dem Aufbau der Möbel.','Die Männer begannen mit den aufgebauten Möbeln.'],
+ ['Nach dem Lesen des Textes beantworten Sie die Fragen.','Nachdem Sie den Text gelesen haben, beantworten Sie die Fragen.','Nach der Lektüre des Textes beantworten Sie die Fragen.','Nach dem gelesenen Text beantworten Sie die Fragen.'],
+ ['Das Rauchen ist hier verboten.','Hier darf man nicht rauchen.','Der Rauch ist hier verboten.','Das Geräucherte ist hier verboten.'],
+ ['Beim Einkaufen vergleicht sie die Preise.','Wenn sie einkauft, vergleicht sie die Preise.','Beim Einkauf vergleicht sie die Preise.','Beim Eingekauften vergleicht sie die Preise.'],
+ ['Durch regelmäßiges Trainieren verbesserte er seine Kondition.','Indem er regelmäßig trainierte, verbesserte er seine Kondition.','Durch regelmäßiges Training verbesserte er seine Kondition.','Durch das Trainierte verbesserte er seine Kondition.'],
+ ['Wegen des Ausfallens der Heizung blieb die Schule geschlossen.','Weil die Heizung ausfiel, blieb die Schule geschlossen.','Wegen des Ausfalls der Heizung blieb die Schule geschlossen.','Wegen dem Ausfallen der Heizung blieb die Schule geschlossen.'],
+ ['Vor dem Schlafengehen schaltet er das Handy aus.','Bevor er schlafen geht, schaltet er das Handy aus.','Vor dem Schlaf schaltet er das Handy aus.','Vor dem Schlafen gehen schaltet er das Handy aus.'],
+ ['Das Sammeln von Pilzen ist im Naturschutzgebiet verboten.','Im Naturschutzgebiet darf man keine Pilze sammeln.','Die Sammlung von Pilzen ist im Naturschutzgebiet verboten.','Das Pilzesammeln ist im Naturschutzgebiet verboten.']
+];
+
+/* Adverbiale Bestimmungen: [Satz mit [Satzglied], Art] */
+const ADVA = ['Ort (lokal)','Zeit (temporal)','Grund (kausal)','Art und Weise (modal)'];
+const ADVB = [
+ ['Die Mutter sitzt [auf dem Sofa].',0],['Die Hitze macht alle [irgendwie ganz] schläfrig.',3],['Sie lässt sich [fünf Minuten] Zeit.',1],
+ ['Das Auto fährt [wegen einer Panne] nicht.',2],['Wir treffen uns [nach dem Unterricht].',1],['Er arbeitet [sehr sorgfältig].',3],
+ ['[Aus Angst] sagte sie nichts.',2],['Die Kinder spielen [im Hof].',0],['[Seit drei Jahren] wohnt sie in Spandau.',1],
+ ['Er sprach [mit leiser Stimme].',3],['[Wegen des Streiks] fielen viele Züge aus.',2],['Die Bücher liegen [unter dem Tisch].',0],
+ ['Sie fuhr [mit großer Freude] in den Urlaub.',3],['[Am Wochenende] besucht er seine Eltern.',1],['Er zitterte [vor Kälte].',2],
+ ['Wir wandern [durch den Wald].',0],['[Aufgrund der hohen Nachfrage] steigen die Preise.',2],['Sie hat die Aufgabe [mühelos] gelöst.',3],
+ ['[Gestern Abend] regnete es stark.',1],['Der Zug hält [in Spandau].',0]
+];
+const ADVF = ['Wo? Wohin? Woher?','Wann? Wie lange? Seit wann?','Warum? Weshalb?','Wie? Auf welche Weise?'];
+
+/* Umformen (*): [Auftrag, Ausgangssatz, richtig, falsch, falsch, Erklärung] */
+const UMF = [
+ ['Formulieren Sie den Satz so um, dass er eine <b>Tatsache</b> ausdrückt.','Sie scheinen Filmfreaks zu sein.','Sie sind Filmfreaks.','Sie könnten Filmfreaks sein.','Sie wären gern Filmfreaks.','„scheinen … zu sein“ drückt eine Vermutung aus. Tatsache: Indikativ ohne Einschränkung.'],
+ ['Formulieren Sie den Satz so, dass er <b>keine Einschränkung</b> enthält.','Eigentlich habe ich die ganze Zeit positives Feedback bekommen.','Ich habe die ganze Zeit positives Feedback bekommen.','Eigentlich habe ich positives Feedback bekommen.','Ich habe eigentlich immer positives Feedback bekommen.','„eigentlich“ schränkt die Aussage ein – es muss wegfallen.'],
+ ['Formulieren Sie den Satz so um, dass er <b>Ungleichheit</b> ausdrückt.','Er ist so groß wie ich.','Er ist größer als ich.','Er ist genauso groß wie ich.','Er ist größer wie ich.','Ungleichheit: Komparativ + <b>als</b> (nicht „wie“).'],
+ ['Notieren Sie den Satz im <b>Präsens</b>.','Sie werden die Ermahnungen der Eltern umgehen.','Sie umgehen die Ermahnungen der Eltern.','Sie gehen die Ermahnungen der Eltern um.','Sie umgingen die Ermahnungen der Eltern.','umgehen (= vermeiden) ist untrennbar: sie umgehen.'],
+ ['Notieren Sie den Satz im <b>Präsens</b>.','Sie werden vorsichtig mit ihren Smartphones umgehen.','Sie gehen vorsichtig mit ihren Smartphones um.','Sie umgehen vorsichtig mit ihren Smartphones.','Sie gingen vorsichtig mit ihren Smartphones um.','umgehen mit (= behandeln) ist trennbar: sie gehen … um.'],
+ ['Formulieren Sie die Ellipse als <b>vollständigen Satz</b>.','Alles nur Ausreden.','Das sind alles nur Ausreden.','Alles nur Ausreden sind.','Nur Ausreden, alles.','Ein vollständiger Satz braucht Subjekt und Prädikat.'],
+ ['Verbinden Sie die Sätze zu einer <b>Satzreihe</b>.','Es ist schön hier. Es gibt viele Seen.','Es ist schön hier, es gibt viele Seen.','Es ist schön hier, weil es viele Seen gibt.','Es ist schön hier, weil es gibt viele Seen.','Satzreihe: zwei Hauptsätze, verbunden durch Komma (oder und, denn, aber).'],
+ ['Verbinden Sie die Sätze zu einem <b>Satzgefüge</b>.','Es ist schön hier. Es gibt viele Seen.','Es ist schön hier, weil es viele Seen gibt.','Es ist schön hier, denn es gibt viele Seen.','Es ist schön hier, weil es gibt viele Seen.','Satzgefüge: Nebensatz mit Einleitewort, das konjugierte Verb steht am Ende. „denn“ verbindet Hauptsätze.'],
+ ['Formulieren Sie die Sätze als <b>Satzgefüge</b>.','Der Schrank passt nicht in die Ecke. Ein Bücherregal muss abgebaut werden.','Weil der Schrank nicht in die Ecke passt, muss ein Bücherregal abgebaut werden.','Der Schrank passt nicht in die Ecke, deshalb muss ein Bücherregal abgebaut werden.','Weil der Schrank passt nicht in die Ecke, muss ein Bücherregal abgebaut werden.','Satzgefüge: Nebensatz mit Einleitewort (weil), Verb am Ende. „deshalb“ verbindet Hauptsätze.'],
+ ['Formen Sie den Satz so um, dass er <b>Gleichzeitigkeit</b> ausdrückt.','Nachdem ich aufgelegt hatte, schluckte ich Tränen hinunter.','Während ich auflegte, schluckte ich Tränen hinunter.','Bevor ich auflegte, schluckte ich Tränen hinunter.','Nachdem ich auflegte, schluckte ich Tränen hinunter.','Gleichzeitigkeit: <i>während, als</i> + gleiche Zeitform.'],
+ ['Welches Wort bringt eine <b>Wertung</b> zum Ausdruck?','Mein Vater teilt leider immer die Meinung meiner Mutter.','leider','immer','teilt','„leider“ zeigt, wie der Sprecher die Sache bewertet.'],
+ ['Welche beiden Wörter drücken eine <b>Notwendigkeit</b> aus?','Wir müssen reden. Wir brauchen Regeln.','müssen, brauchen','reden, Regeln','wir, reden','„müssen“ und „brauchen“ zeigen, dass etwas nötig ist.'],
+ ['Warum sind die Wörter <b>„und geschwind“</b> überflüssig?','Drohnen befördern Personen schnell und geschwind von einem Ort zum anderen.','„schnell“ und „geschwind“ bedeuten dasselbe.','„geschwind“ ist umgangssprachlich.','„geschwind“ ist ein Fremdwort.','Zwei Wörter mit gleicher Bedeutung: eine doppelte Aussage.'],
+ ['Der Satz hat Subjekt und Prädikat. Warum ist er trotzdem <b>unvollständig</b>?','Ich finde.','„finden“ (= meinen) braucht eine Ergänzung: Was finde ich?','Es fehlt das Subjekt.','Das Verb steht an der falschen Stelle.','Manche Verben verlangen ein Objekt oder einen Nebensatz.'],
+ ['Warum steht in (b) ein Komma, in (a) nicht?','(a) Er starb später als gedacht. (b) Er starb später, als alle gedacht hatten.','In (b) folgt ein Nebensatz mit konjugiertem Verb, in (a) nur eine Wortgruppe ohne Verb.','In (b) steht „als“ in der Satzmitte.','Satz (a) ist zu kurz für ein Komma.','Ein Komma steht vor einem Nebensatz – erkennbar am konjugierten Verb (hatten).']
+];
+
+/* ===== Relativsätze ===== */
+const RP = ['der','die','das','den','dem','denen','dessen','deren'];
+const GN = { m:'maskulin, Singular', f:'feminin, Singular', n:'neutral, Singular', p:'Plural' };
+/* [Satz mit _, Relativpronomen, Bezugswort, Genus/Numerus, Kasus im Relativsatz, Probe als Hauptsatz] */
+const RELP = [
+ ['Der Kollege, _ mir geholfen hat, arbeitet seit Jahren hier.','der','der Kollege','m','Nominativ','Er hat mir geholfen.'],
+ ['Die Firma, _ mich eingestellt hat, sitzt in Spandau.','die','die Firma','f','Nominativ','Sie hat mich eingestellt.'],
+ ['Das Formular, _ ich ausfüllen muss, hat vier Seiten.','das','das Formular','n','Akkusativ','Ich muss es ausfüllen.'],
+ ['Der Antrag, _ wir gestellt haben, wurde genehmigt.','den','der Antrag','m','Akkusativ','Wir haben ihn gestellt.'],
+ ['Der Nachbar, _ ich den Schlüssel gegeben habe, ist verreist.','dem','der Nachbar','m','Dativ','Ich habe ihm den Schlüssel gegeben.'],
+ ['Die Kundin, _ ich die Rechnung geschickt habe, hat schon bezahlt.','der','die Kundin','f','Dativ','Ich habe ihr die Rechnung geschickt.'],
+ ['Das Kind, _ der Ball gehört, wartet am Zaun.','dem','das Kind','n','Dativ','Ihm gehört der Ball.'],
+ ['Die Jugendlichen, _ wir geholfen haben, haben sich bedankt.','denen','die Jugendlichen','p','Dativ','Wir haben ihnen geholfen.'],
+ ['Die Bewerber, _ wir eingeladen haben, kommen am Montag.','die','die Bewerber','p','Akkusativ','Wir haben sie eingeladen.'],
+ ['Die Teilnehmenden, _ die Prüfung bestanden haben, bekommen ein Zeugnis.','die','die Teilnehmenden','p','Nominativ','Sie haben die Prüfung bestanden.'],
+ ['Der Autor, _ Roman verfilmt wurde, lebt in Berlin.','dessen','der Autor','m','Genitiv (wessen Roman?)','Sein Roman wurde verfilmt.'],
+ ['Die Autorin, _ Buch wir gerade lesen, kommt aus Wien.','deren','die Autorin','f','Genitiv (wessen Buch?)','Ihr Buch lesen wir gerade.'],
+ ['Das Unternehmen, _ Gewinn gestiegen ist, stellt neue Leute ein.','dessen','das Unternehmen','n','Genitiv (wessen Gewinn?)','Sein Gewinn ist gestiegen.'],
+ ['Die Familien, _ Kinder hier zur Schule gehen, wohnen in der Nähe.','deren','die Familien','p','Genitiv (wessen Kinder?)','Ihre Kinder gehen hier zur Schule.'],
+ ['Der Zug, _ um acht Uhr fahren sollte, ist ausgefallen.','der','der Zug','m','Nominativ','Er sollte um acht Uhr fahren.'],
+ ['Die Wohnung, _ wir besichtigt haben, ist zu teuer.','die','die Wohnung','f','Akkusativ','Wir haben sie besichtigt.'],
+ ['Das Gesetz, _ seit Januar gilt, betrifft alle Mieter.','das','das Gesetz','n','Nominativ','Es gilt seit Januar.'],
+ ['Der Vertrag, _ Sie unterschrieben haben, gilt ein Jahr.','den','der Vertrag','m','Akkusativ','Sie haben ihn unterschrieben.'],
+ ['Die Ärztin, _ ich vertraue, hat ihre Praxis geschlossen.','der','die Ärztin','f','Dativ (vertrauen + Dativ)','Ich vertraue ihr.'],
+ ['Der Chef, _ wir zum Geburtstag gratuliert haben, hat sich gefreut.','dem','der Chef','m','Dativ (gratulieren + Dativ)','Wir haben ihm gratuliert.'],
+ ['Die Mitarbeiter, _ die Firma kündigen will, protestieren.','denen','die Mitarbeiter','p','Dativ (jemandem kündigen)','Die Firma will ihnen kündigen.'],
+ ['Die Regeln, _ für alle gelten, stehen in der Schulordnung.','die','die Regeln','p','Nominativ','Sie gelten für alle.'],
+ ['Der Lehrer, _ Unterricht allen gefällt, geht in Rente.','dessen','der Lehrer','m','Genitiv (wessen Unterricht?)','Sein Unterricht gefällt allen.'],
+ ['Die Nachricht, _ uns gestern erreichte, war eine Überraschung.','die','die Nachricht','f','Nominativ','Sie erreichte uns gestern.'],
+ ['Das Paket, _ der Bote gebracht hat, war beschädigt.','das','das Paket','n','Akkusativ – Subjekt ist „der Bote“','Der Bote hat es gebracht.'],
+ ['Der Mann, _ die Polizei sucht, ist geflohen.','den','der Mann','m','Akkusativ – Subjekt ist „die Polizei“','Die Polizei sucht ihn.'],
+ ['Die Frau, _ der Hund gehört, sucht ihn überall.','der','die Frau','f','Dativ','Ihr gehört der Hund.'],
+ ['Die Länder, _ Wirtschaft stark wächst, brauchen Fachkräfte.','deren','die Länder','p','Genitiv (wessen Wirtschaft?)','Ihre Wirtschaft wächst stark.'],
+ ['Die Gäste, _ wir das Essen serviert haben, waren zufrieden.','denen','die Gäste','p','Dativ','Wir haben ihnen das Essen serviert.'],
+ ['Das Mädchen, _ Fahrrad gestohlen wurde, ging zur Polizei.','dessen','das Mädchen','n','Genitiv (wessen Fahrrad?)','Sein Fahrrad wurde gestohlen.'],
+ ['Ich suche ein Hobby, _ mir Spaß macht und nicht viel kostet.','das','ein Hobby','n','Nominativ','Es macht mir Spaß.'],
+ ['Wir brauchen einen Plan, _ alle verstehen.','den','einen Plan','m','Akkusativ – Subjekt ist „alle“','Alle verstehen ihn.']
+];
+/* Präposition + Relativpronomen: [Satz mit _, Pronomen, Bezugswort, Genus/Numerus, Präposition, Kasus-Hinweis] */
+const RELPR = [
+ ['Die Stadt, in _ ich aufgewachsen bin, liegt am Meer.','der','die Stadt','f','in','Dativ (Wo?)'],
+ ['Das Thema, über _ wir diskutiert haben, ist umstritten.','das','das Thema','n','über','Akkusativ (über etwas diskutieren)'],
+ ['Der Kollege, mit _ ich mir das Büro teile, ist krank.','dem','der Kollege','m','mit','Dativ (mit + Dativ)'],
+ ['Die Freunde, mit _ ich in den Urlaub fahre, holen mich ab.','denen','die Freunde','p','mit','Dativ (mit + Dativ)'],
+ ['Die Firma, bei _ ich mein Praktikum mache, baut Solaranlagen.','der','die Firma','f','bei','Dativ (bei + Dativ)'],
+ ['Der Grund, aus _ er gekündigt hat, ist unbekannt.','dem','der Grund','m','aus','Dativ (aus + Dativ)'],
+ ['Das Projekt, für _ wir Geld sammeln, hilft Obdachlosen.','das','das Projekt','n','für','Akkusativ (für + Akkusativ)'],
+ ['Der Verein, für _ sie sich engagiert, bekommt einen Preis.','den','der Verein','m','für','Akkusativ (für + Akkusativ)'],
+ ['Die Helferinnen, ohne _ das Fest nicht möglich gewesen wäre, bekommen Blumen.','die','die Helferinnen','p','ohne','Akkusativ (ohne + Akkusativ)'],
+ ['Die Prüfung, auf _ ich mich vorbereite, ist im Mai.','die','die Prüfung','f','auf','Akkusativ (sich auf etwas vorbereiten)'],
+ ['Der Tag, an _ ich die Zusage bekam, war ein Freitag.','dem','der Tag','m','an','Dativ (Wann? an einem Tag)'],
+ ['Das Haus, in _ wir wohnen, wird renoviert.','dem','das Haus','n','in','Dativ (Wo?)'],
+ ['Die Leute, von _ ich das gehört habe, sind zuverlässig.','denen','die Leute','p','von','Dativ (von + Dativ)'],
+ ['Der Mann, neben _ ich im Bus saß, schlief ein.','dem','der Mann','m','neben','Dativ (Wo?)'],
+ ['Die Straße, durch _ wir jeden Tag fahren, wird gesperrt.','die','die Straße','f','durch','Akkusativ (durch + Akkusativ)'],
+ ['Der Freund, ohne _ ich den Umzug nicht geschafft hätte, bekommt ein Geschenk.','den','der Freund','m','ohne','Akkusativ (ohne + Akkusativ)'],
+ ['Die Frage, um _ es heute geht, ist schwierig.','die','die Frage','f','um','Akkusativ (um + Akkusativ)'],
+ ['Die Kinder, für _ wir das Fest organisieren, freuen sich schon.','die','die Kinder','p','für','Akkusativ (für + Akkusativ)'],
+ ['Die Kollegin, von _ ich viel gelernt habe, geht in Rente.','der','die Kollegin','f','von','Dativ (von + Dativ)'],
+ ['Das Ergebnis, über _ sich alle freuen, kam überraschend.','das','das Ergebnis','n','über','Akkusativ (sich über etwas freuen)']
+];
+/* Relativsatz bilden: [Satz 1, Satz 2, Anfang, Bausteine in richtiger Reihenfolge, Lösungssatz, Erklärung] */
+const RELB = [
+ ['Der Workshop findet im März statt.','Der Workshop wird von der Jobwerkstatt angeboten.','Der Workshop',[',','der','von der Jobwerkstatt','angeboten wird',',','findet im März statt.'],'Der Workshop, der von der Jobwerkstatt angeboten wird, findet im März statt.','„der Workshop“ ist im Relativsatz Subjekt → <b>der</b>. Der Relativsatz steht in der Mitte → <b>zwei Kommas</b>.'],
+ ['Ich habe eine Wohnung gefunden.','Die Wohnung liegt direkt am Park.','Ich habe eine Wohnung gefunden',[',','die','direkt am Park','liegt.'],'Ich habe eine Wohnung gefunden, die direkt am Park liegt.','„die Wohnung“ ist Subjekt → <b>die</b>. Das konjugierte Verb <b>liegt</b> steht am Ende.'],
+ ['Die Kollegin ist sehr hilfsbereit.','Ich arbeite mit der Kollegin zusammen.','Die Kollegin',[',','mit','der','ich','zusammenarbeite',',','ist sehr hilfsbereit.'],'Die Kollegin, mit der ich zusammenarbeite, ist sehr hilfsbereit.','Die Präposition <b>mit</b> steht vor dem Relativpronomen; mit + Dativ → <b>der</b>. Im Nebensatz steht das Verb zusammen am Ende: <b>zusammenarbeite</b>.'],
+ ['Der Bewerber hat die Stelle bekommen.','Wir haben den Bewerber eingeladen.','Der Bewerber',[',','den','wir','eingeladen haben',',','hat die Stelle bekommen.'],'Der Bewerber, den wir eingeladen haben, hat die Stelle bekommen.','„den Bewerber“ ist im zweiten Satz Akkusativ (Wen haben wir eingeladen?) → <b>den</b>.'],
+ ['Das sind die Nachbarn.','Ich habe den Nachbarn beim Umzug geholfen.','Das sind die Nachbarn',[',','denen','ich beim Umzug','geholfen habe.'],'Das sind die Nachbarn, denen ich beim Umzug geholfen habe.','helfen + Dativ, Plural → <b>denen</b>.'],
+ ['Die Autorin liest heute in der Bibliothek.','Der Roman der Autorin ist sehr bekannt.','Die Autorin',[',','deren','Roman','sehr bekannt ist',',','liest heute in der Bibliothek.'],'Die Autorin, deren Roman sehr bekannt ist, liest heute in der Bibliothek.','„der Roman der Autorin“ = ihr Roman → Genitiv → <b>deren</b>, direkt vor dem Nomen.'],
+ ['Das Formular muss bis Freitag abgegeben werden.','Sie haben das Formular heute bekommen.','Das Formular',[',','das','Sie heute','bekommen haben',',','muss bis Freitag abgegeben werden.'],'Das Formular, das Sie heute bekommen haben, muss bis Freitag abgegeben werden.','„das Formular“ ist Akkusativ (Was haben Sie bekommen?) → <b>das</b>.'],
+ ['Wir wohnen in einer Stadt.','In der Stadt gibt es viele Parks.','Wir wohnen in einer Stadt',[',','in','der','es viele Parks','gibt.'],'Wir wohnen in einer Stadt, in der es viele Parks gibt.','Die Präposition <b>in</b> bleibt vor dem Pronomen; Wo? → Dativ → <b>der</b>.'],
+ ['Der Mann ist ein bekannter Musiker.','Das Auto des Mannes steht vor der Tür.','Der Mann',[',','dessen','Auto','vor der Tür','steht',',','ist ein bekannter Musiker.'],'Der Mann, dessen Auto vor der Tür steht, ist ein bekannter Musiker.','„das Auto des Mannes“ = sein Auto → Genitiv → <b>dessen</b>.'],
+ ['Das Projekt war ein Erfolg.','Viele Jugendliche haben an dem Projekt teilgenommen.','Das Projekt',[',','an','dem','viele Jugendliche','teilgenommen haben',',','war ein Erfolg.'],'Das Projekt, an dem viele Jugendliche teilgenommen haben, war ein Erfolg.','teilnehmen <b>an</b> + Dativ → <b>an dem</b>. Das konjugierte Verb <b>haben</b> steht am Ende.'],
+ ['Die Teilnehmenden bekommen ein Zertifikat.','Die Teilnehmenden haben den Kurs abgeschlossen.','Die Teilnehmenden',[',','die','den Kurs','abgeschlossen haben',',','bekommen ein Zertifikat.'],'Die Teilnehmenden, die den Kurs abgeschlossen haben, bekommen ein Zertifikat.','Plural, Subjekt → <b>die</b>.'],
+ ['Ich lese gerade ein Buch.','Meine Lehrerin hat mir das Buch empfohlen.','Ich lese gerade ein Buch',[',','das','meine Lehrerin mir','empfohlen hat.'],'Ich lese gerade ein Buch, das meine Lehrerin mir empfohlen hat.','„das Buch“ ist Akkusativ (Was hat sie empfohlen?) → <b>das</b>. Subjekt im Relativsatz ist „meine Lehrerin“.']
+];
+
+{
+/* ---------- Hilfen ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const capLike = (v, model) => model.charAt(0) === model.charAt(0).toUpperCase() && model.charAt(0) !== model.charAt(0).toLowerCase() ? cap(v) : v;
+const gapHtml = (disp) => esc(disp).replace('_', '<span class="gap" aria-label="Lücke">&nbsp;</span>');
+const fillHtml = (disp, ans) => esc(disp).replace('_', '<mark>' + esc(ans) + '</mark>');
+
+/* Mehrfachauswahl-Aufgabe: richtige Antwort + falsche, gemischt (oder feste Reihenfolge) */
+function mc(o) {
+  let opts = o.fixed ? o.fixed.slice() : shuffle([o.right, ...o.wrong]);
+  return { t: 'mc', q: o.q, s: o.s || '', opts, a: opts.indexOf(o.right), e: o.e || '', sol: o.sol || o.right, stim: o.stim || '', key: o.key, wide: o.wide, compact: o.compact };
+}
+/* Lücke mit {..} im Satz/Wort zerlegen */
+function brace(str) { const m = str.match(/^(.*?)\{(.*?)\}(.*)$/); return { pre: m[1], mid: m[2], post: m[3] }; }
+
+/* ---------- Mini-Regeln ---------- */
+const R = {
+ strat: '<b>ä/e, äu/eu</b> → stammverwandtes Wort mit a/au bilden (<i>gefährlich → Gefahr</i>).<br><b>b/p, d/t, g/k, g/ch</b> am Wortende → verlängern (<i>wichtig → wichtige</i>); bei Zusammensetzungen erst zerlegen.<br><b>Doppelkonsonant, tz, ss</b> → in Silben zerlegen (<i>schmut-zig, über-flüs-sig</i>).<br>Treffen zwei Wortteile aufeinander → in Bestandteile zerlegen (<i>aus|schließlich, Ent|täuschung</i>).<br><b>Groß oder klein?</b> → Suffix erkennen: <i>-lich, -ig, -bar, -isch</i> = Adjektiv (klein), <i>-ung, -heit, -keit, -nis, -schaft, -tum</i> = Nomen (groß).',
+ dass: '<b>Strategie: Ersatzprobe.</b> Passt <i>dieses, jenes</i> oder <i>welches</i>, schreibt man <b>das</b>. Passt nichts, schreibt man <b>dass</b>.<br><b>das</b> als Artikel (vor einem Nomen), als Relativpronomen (= welches, bezieht sich auf ein Nomen davor) oder als Demonstrativpronomen (= dieses, steht allein).<br><b>dass</b> ist eine Konjunktion (Einleitewort) eines Nebensatzes – oft nach Verben wie <i>wissen, glauben, hoffen, zeigen</i>.',
+ getr: '<b>Getrennt</b>: Präposition + Pronomen (<i>in dem</i> = in welchem), zu + Infinitiv (<i>zu sehen</i>), Verb + Verb, Partizip + Verb.<br><b>Zusammen</b>: Konjunktionen (<i>indem, nachdem, soweit</i>) und Verbindungen mit <b>neuer Bedeutung</b> (<i>freisprechen</i> = für unschuldig erklären, <i>zusammenfahren</i> = erschrecken).<br>Probe: Kann man <i>welchem</i> einsetzen? Dann getrennt: <i>in dem/in welchem</i>.',
+ gkr: '<b>Groß</b>: Nomen, nominalisierte Verben, Adjektive und Partizipien – erkennbar an Begleitern wie <i>das, beim, etwas, nichts, viel, von, im</i>.<br><b>Klein</b>: Adjektive und Partizipien vor (oder mit mitgedachtem) Nomen, <b>am</b> + Superlativ (<i>am besten</i>), Numeralien (<i>hundert, ein paar</i>), Adverbien (<i>vormittags, rechts</i>).',
+ suff: 'Über Groß- oder Kleinschreibung entscheidet das <b>letzte Suffix</b>.<br>Nomen: <i>-ung, -heit, -keit, -nis, -schaft, -tum</i> → groß.<br>Adjektive: <i>-bar, -isch, -lich, -ig, -sam, -haft, -los</i> → klein.<br>Achtung: <i>Freundlichkeit</i> – hier entscheidet <b>-keit</b>, nicht -lich.',
+ ur: 'Die Fehlerart steht dabei: <b>R</b> = Rechtschreibung. Prüfen Sie: Fremdwort? Doppelkonsonant nach kurzem Vokal? Dehnungs-h? end-/ent-, wieder/wider? Getrennt oder zusammen (<i>gar nicht, zu viel</i>)?',
+ uz: 'Komma bei: <b>Aufzählung</b> (nicht vor <i>und/oder</i>) · <b>Satzreihe</b> (zwei Hauptsätze) · <b>Satzgefüge</b> (Nebensatz mit Einleitewort oder Relativpronomen) · <b>Infinitivgruppe</b> mit <i>um, ohne, statt … zu</i> oder abhängig von einem Nomen · <b>Apposition</b> (Nachtrag zwischen zwei Kommas) · vor <b>aber, sondern, doch</b>.',
+ ug: 'Die Fehlerart ist angegeben – suchen Sie gezielt:<br><b>Kasus</b>: Welche Präposition oder welches Verb verlangt welchen Fall? <b>Genus</b>: der/die/das. <b>Numerus</b>: Passt das Verb zum Subjekt (Singular/Plural)? <b>Tempus</b>: Passt die Zeitform zum Rest? <b>Konjunktion</b>: Grund (weil), Folge (sodass), Gegensatz (obwohl), Zeit (als)? <b>Satzbau</b>: Steht das konjugierte Verb an der richtigen Stelle?',
+ ua: '<b>A</b> = Ausdruck. <b>Umgangssprache</b> durch Standardsprache ersetzen (<i>voll, mega, easy, Klamotten</i>). <b>Wortwahl/Wortgebrauch</b>: Das Wort passt nicht (<i>Techniken machen → entwickeln</i>). <b>Satzstellung</b>: Zusammengehöriges steht zusammen.',
+ fremd: 'Lesen Sie das Fremdwort genau und denken Sie an Wörter derselben Familie: <i>Konsum – Konsument – konsumieren</i> (verbrauchen). Bei Verben auf <b>-ieren</b> ist die deutsche Bezeichnung meist auch ein Verb, bei Nomen ein Nomen.',
+ kbeg: '<b>Aufzählung</b>: gleichrangige Teile. <b>Satzreihe</b>: Hauptsatz, Hauptsatz. <b>Satzgefüge</b>: Hauptsatz und Nebensatz (auch Relativsatz und indirekte Frage mit <i>ob</i> oder Fragewort). <b>Infinitivgruppe mit Einleitewort</b>: um/ohne/statt … zu. <b>Infinitivgruppe, die von einem Nomen abhängt</b>: <i>die Möglichkeit, … zu …</i>. <b>Apposition</b>: Nachtrag zu einem Nomen. <b>Entgegenstellende Konjunktion</b>: aber, sondern, doch.',
+ indi: 'Indirekte Rede steht im <b>Konjunktiv I</b>: <i>er habe, sie sei, man könne, es werde</i>. <b>Pronomen anpassen</b> (<i>ich → er/sie, du → ich</i>). Fragen: <b>ob</b> (Ja/Nein-Frage) oder Fragewort (<i>wie, wann</i>), Verb am Ende.<br>In der Prüfung zählen <b>würde</b> und Konjunktiv II nicht, solange der Konjunktiv I eindeutig ist.',
+ modus: '<b>Indikativ</b>: Wirklichkeit (<i>er kommt</i>). <b>Konjunktiv I</b>: indirekte Rede (<i>er komme, sie sei</i>). <b>Konjunktiv II</b>: Wunsch, Möglichkeit, Bedingung (<i>er käme, wäre, hätte, würde, könnte</i>). <b>Imperativ</b>: Aufforderung (<i>Komm! Lies! Seien Sie …!</i>).',
+ modal: '<b>müssen</b> = Notwendigkeit · <b>dürfen</b> = Erlaubnis · <b>möchten/wollen</b> = Wunsch · <b>können</b> = Möglichkeit. Das Modalverb steht an zweiter Stelle, das Vollverb im Infinitiv am Ende: <i>Ich <b>muss</b> jetzt <b>einsteigen</b>.</i>',
+ pass: '<b>Passiv</b> = Form von <b>werden</b> + <b>Partizip II</b>. Das Akkusativobjekt des Aktivsatzes wird zum Subjekt; der Handelnde kommt mit <b>von</b> dazu.<br>Zeitform beibehalten: <i>stellte ein → wurde eingestellt</i>, <i>hat organisiert → ist organisiert worden</i>. Mit Modalverb: <i>muss zurückgebracht werden</i>.',
+ zvh: '<b>Gleichzeitigkeit</b>: <i>während, als, solange, indem, wenn</i> – meist gleiche Zeitform.<br><b>Vorzeitigkeit</b>: <i>nachdem, sobald, kaum</i> + Perfekt bzw. Plusquamperfekt im Nebensatz.<br><b>Nachzeitigkeit</b>: <i>bevor, ehe, bis</i> – die Handlung im Nebensatz kommt später.',
+ tsatz: '<b>Hauptsatz</b>: Das konjugierte Verb steht an zweiter Stelle. Auch nach <i>und, aber, denn, deshalb, dann</i> folgt ein Hauptsatz.<br><b>Nebensatz</b>: beginnt mit Einleitewort (<i>weil, als, dass, ob, damit, sodass</i>) oder Relativpronomen (<i>der, die, das</i>); das konjugierte Verb steht am Ende.',
+ wart: '<b>Artikel</b>: steht vor einem Nomen (<i>die Macht</i>). <b>Relativpronomen</b>: leitet einen Nebensatz ein und bezieht sich auf ein Nomen davor; ersetzbar durch <i>welche/r/s</i>. <b>Demonstrativpronomen</b>: steht allein und weist auf etwas hin; ersetzbar durch <i>diese/r/s</i>.',
+ stilm: '<b>Ellipse</b>: unvollständiger Satz. <b>Anapher</b>: gleicher Anfang. <b>Personifikation</b>: Dinge handeln wie Menschen. <b>Alliteration</b>: gleicher Anfangslaut. <b>Vergleich</b>: mit <i>wie, als, als ob</i>. <b>Metapher</b>: übertragene Bedeutung ohne „wie“.',
+ rw: 'Redewendungen nimmt man nicht wörtlich. Fragen Sie: In welcher Situation sagt man das? Was ist <b>gemeint</b>?',
+ syn: '<b>Synonym</b> = Wort mit gleicher oder ähnlicher Bedeutung, <b>Antonym</b> = Wort mit gegensätzlicher Bedeutung. Entscheidend ist der <b>Satzzusammenhang</b>: <i>ein kühler Kopf</i> (ruhig) – <i>kühle Witterung</i> (kalt).',
+ std: 'Standardsprache ist neutral und für Schule, Beruf und Behörden geeignet. Ersetzen Sie umgangssprachliche Wörter (<i>mega, voll, krass, eh, Klamotten</i>) – und zwar nicht durch ein anderes umgangssprachliches Wort.',
+ wbild: '<b>Kompositum</b>: aus selbstständigen Wörtern zusammengesetzt (<i>Haus + Tür</i>). Das letzte Wort bestimmt die Bedeutung: <i>Protestgruppe</i> = eine Gruppe. <b>Ableitung</b>: Wort + Vor- oder Nachsilbe (<i>schön + -heit</i>). <b>Stammverwandte Wörter</b> haben denselben Wortstamm: <i>Gefahr – gefährden – gefährlich</i>.',
+ nomi: 'Eine <b>Nominalisierung</b> macht aus einem Verb ein Nomen (<i>das Eintippen, das Üben</i>). Auflösen heißt: wieder ein <b>konjugiertes Verb</b> verwenden, oft mit Nebensatz oder zu-Infinitiv: <i>Sie beginnt, die Nummer einzutippen.</i> Ein anderes Nomen (<i>Aufbau</i>) ist keine Auflösung.',
+ advb: 'Fragen Sie nach dem Satzglied: <b>Wo/wohin?</b> → lokal · <b>Wann/wie lange?</b> → temporal · <b>Warum?</b> → kausal · <b>Wie?</b> → modal.',
+ umf: 'Lesen Sie den Auftrag genau: Tatsache statt Vermutung, ohne Einschränkung, Ungleichheit (<b>als</b>), Präsens, vollständiger Satz, Satzreihe (zwei Hauptsätze) oder Satzgefüge (Nebensatz mit Verb am Ende).',
+ relp: 'Zwei Fragen: <b>1. Worauf bezieht sich der Relativsatz?</b> Genus und Numerus kommen vom Nomen vor dem Komma (der, die, das oder Plural). <b>2. Welche Rolle hat es im Relativsatz?</b> Den Kasus finden Sie mit der Probe: Machen Sie aus dem Relativsatz einen Hauptsatz mit <i>er/sie/es, ihn, ihm/ihr/ihnen</i> oder <i>sein/ihr</i>.' + '<br><b>maskulin</b>: der · den · dem · dessen<br><b>feminin</b>: die · die · der · deren<br><b>neutral</b>: das · das · dem · dessen<br><b>Plural</b>: die · die · denen · deren<br><i>(Reihenfolge: Nominativ · Akkusativ · Dativ · Genitiv)</i>',
+ relpr: 'Die <b>Präposition</b> steht vor dem Relativpronomen: <i>die Stadt, in der …</i>. Genus und Numerus kommen vom Bezugswort, den <b>Kasus bestimmt die Präposition</b>: <i>mit, bei, von, aus, zu, seit</i> + Dativ · <i>für, durch, ohne, gegen, um</i> + Akkusativ · <i>in, an, auf, über, neben …</i>: Wo? → Dativ, Wohin? oder feste Verbindung (<i>sich freuen über</i>) → oft Akkusativ.' + '<br><b>maskulin</b>: der · den · dem · dessen<br><b>feminin</b>: die · die · der · deren<br><b>neutral</b>: das · das · dem · dessen<br><b>Plural</b>: die · die · denen · deren<br><i>(Reihenfolge: Nominativ · Akkusativ · Dativ · Genitiv)</i>',
+ relbild: 'So verbinden Sie zwei Sätze: <b>1.</b> Das gemeinsame Nomen finden (Bezugswort). <b>2.</b> Im zweiten Satz das Nomen durch das <b>Relativpronomen</b> ersetzen – eine Präposition bleibt davor. <b>3.</b> Das <b>konjugierte Verb ans Ende</b>. <b>4.</b> Den Relativsatz <b>direkt hinter das Bezugswort</b> stellen und mit <b>Komma</b> abtrennen – steht er in der Mitte, mit zwei Kommas.'
+};
+
+/* ---------- Aufgabenbauer ---------- */
+const hiWord = w => { const b = brace(w); return '<span class="word">' + esc(b.pre) + '<mark>' + esc(b.mid) + '</mark>' + esc(b.post) + '</span>'; };
+const plainWord = w => w.replace(/[{}]/g, '');
+const bracketHtml = s => { const m = s.match(/^(.*)\[(.*?)\](.*)$/); return { pre: m[1], w: m[2], post: m[3], html: esc(m[1]) + '<u><b>' + esc(m[2]) + '</b></u>' + esc(m[3]) }; };
+function dassParse(sent) {
+  const re = /\{(.*?):(.)\}/g; let m, marks = [];
+  while ((m = re.exec(sent))) marks.push({ w: m[1], typ: m[2], start: m.index, end: re.lastIndex });
+  return marks;
+}
+function dassRender(sent, marks, k, mode) {
+  let html = '', plain = '', pos = 0;
+  marks.forEach((mk, i) => { html += esc(sent.slice(pos, mk.start)); plain += sent.slice(pos, mk.start);
+    if (i === k) { if (mode === 'gap') { html += '<span class="gap wide">&nbsp;</span>'; plain += '_'; } else { html += '<u><b>' + esc(mk.w) + '</b></u>'; plain += mk.w.toUpperCase(); } }
+    else { html += esc(mk.w); plain += mk.w; } pos = mk.end; });
+  html += esc(sent.slice(pos)); plain += sent.slice(pos);
+  return { html, plain };
+}
+const DWHY = { a:'<b>das</b> steht vor einem Nomen → Artikel. Probe: „dieses“ passt.', r:'<b>das</b> leitet einen Relativsatz ein und bezieht sich auf das Nomen davor → Relativpronomen. Probe: „welches“ passt.',
+  d:'<b>das</b> steht allein und weist auf etwas hin → Demonstrativpronomen. Probe: „dieses“ passt.', k:'Weder „dieses“ noch „welches“ passt → <b>dass</b> ist eine Konjunktion (Einleitewort des Nebensatzes).' };
+
+const M = [
+ /* ===== Richtig schreiben ===== */
+ {id:'strat', teil:'r', t:'Welche Rechtschreibstrategie hilft?', ex:'gef_hrlich: ä oder e?', make: () => {
+   const [w, q, r, wr, why] = pick(STRAT);
+   return mc({ q:'Welche Strategie hilft an der markierten Stelle? <b>' + esc(q) + '</b>', s: hiWord(w), right: ST[r], wrong: wr.map(x => ST[x]), wide:true,
+     e: '<b>' + esc(plainWord(w)) + '</b> – ' + esc(why), sol: ST[r], stim: plainWord(w) + ' (' + q + ')', key: w });
+ }},
+ {id:'dass', teil:'r', t:'„das“ oder „dass“?', ex:'Dass …, das wusste schon …', make: () => {
+   const sent = pick(DASS); const marks = dassParse(sent); const k = rnd(marks.length); const g = marks[k];
+   const full = sent.replace(/\{(.*?):.\}/g, '$1'); const r = Math.random();
+   if (r < .55) { const v = dassRender(sent, marks, k, 'gap'); const opts = ['das','dass'].map(x => capLike(x, g.w));
+     return mc({ q:'„das“ oder „dass“?', s: v.html, fixed: opts, right: g.w, e: DWHY[g.typ], sol: full, stim: v.plain, key: sent + k }); }
+   const v = dassRender(sent, marks, k, 'mark');
+   if (r < .85) return mc({ q:'Welche Wortart ist das unterstrichene Wort?', s: v.html, fixed: ['Artikel','Relativpronomen','Demonstrativpronomen','Konjunktion'], right: DASSTYP[g.typ], wide:true,
+     e: DWHY[g.typ], stim: v.plain, key: 'w' + sent + k });
+   return mc({ q:'Mit welcher Strategie begründen Sie die Schreibung des unterstrichenen Wortes?', s: v.html,
+     right:'Ersatzprobe: Ich setze „dieses“, „jenes“ oder „welches“ ein.', wrong:['Ich verlängere das Wort.','Ich zerlege das Wort in seine Silben.','Ich bilde ein stammverwandtes Wort.'], wide:true,
+     e: DWHY[g.typ] + ' Auch richtig: die Wortart bestimmen.', stim: v.plain, key: 's' + sent + k });
+ }},
+ {id:'getr', teil:'r', t:'Getrennt oder zusammen?', ex:'in dem / indem · so weit / soweit', make: () => {
+   const [sent, why] = pick(GETR); const m = sent.match(/^(.*)\[(.*?)\|(.*?)\](.*)$/);
+   const opts = [m[2], m[3]].sort((a, b) => (a.includes(' ') ? 0 : 1) - (b.includes(' ') ? 0 : 1));
+   return mc({ q:'Getrennt oder zusammen? Welche Schreibung passt?', s: esc(m[1]) + '<span class="gap wide">&nbsp;</span>' + esc(m[4]), fixed: opts, right: m[2], wide:true,
+     e: esc(why), sol: m[1] + m[2] + m[4], stim: m[1] + '_' + m[4], key: sent });
+ }},
+ {id:'gkr', teil:'r', t:'Groß oder klein – welche Regel?', ex:'etwas SCHWERES · am LEICHTESTEN', make: () => {
+   const [sent, code] = pick(GKS); const m = sent.match(/^(.*)\[(.*?)\](.*)$/);
+   const right = GKR[code]; const big = /^(N|NV|NA|NP)$/.test(code);
+   const pool = Object.keys(GKR).filter(c => c !== code);
+   const other = shuffle(pool.filter(c => /^(N|NV|NA|NP)$/.test(c) !== big)).slice(0, 2).concat(shuffle(pool.filter(c => /^(N|NV|NA|NP)$/.test(c) === big)).slice(0, 1));
+   return mc({ q:'Welche Regel begründet die Schreibung des Wortes in Großbuchstaben?', s: esc(m[1]) + '<b>' + esc(m[2].toUpperCase()) + '</b>' + esc(m[3]),
+     right, wrong: other.map(c => GKR[c]), wide:true, e: '<b>' + esc(m[2]) + '</b> – ' + GKRWHY[code], sol: m[1] + m[2] + m[3] + ' → ' + right, stim: m[1] + m[2].toUpperCase() + m[3], key: sent });
+ }},
+ {id:'suff', teil:'r', t:'Welches Suffix entscheidet?', ex:'Reichtum → -tum', make: () => {
+   const [w, s, trap] = pick(SUFF);
+   const wrong = shuffle(SUFFALL.filter(x => x !== s && x !== trap)).slice(0, trap ? 1 : 2); if (trap) wrong.push(trap);
+   return mc({ q:'Welches Suffix entscheidet über die Groß- oder Kleinschreibung?', s: '<span class="word sm">' + esc(w) + '</span>', right: s, wrong,
+     e: '<b>' + esc(w) + '</b>: ' + esc(s) + (['-ung','-heit','-keit','-nis','-schaft','-tum'].includes(s) ? ' → Nomen, groß.' : ' → Adjektiv, klein.') + (trap ? ' Es entscheidet das letzte Suffix.' : ''), sol: s, stim: w, key: w });
+ }},
+ /* ===== Überarbeiten ===== */
+ {id:'ur', teil:'u', t:'R: Rechtschreibfehler korrigieren', ex:'… im Meer endsorgt.', make: () => {
+   const [sent, wrong, korr, why] = pick(UR);
+   const words = sent.split(' '); const idx = words.findIndex(x => x.replace(/[.,!?„“]/g, '') === wrong);
+   return { t:'fehler', q:'<b>R</b> – In diesem Satz steht ein Rechtschreibfehler. Tippen Sie auf das falsche Wort und schreiben Sie es richtig.', words, idx, korr, wrong,
+     e: esc(why), sol: sent.replace(wrong, korr), stim: sent, key: sent };
+ }},
+ {id:'uz', teil:'u', t:'Z: Kommas setzen', ex:'Burak Ata, ein Elektroniker, …', make: () => {
+   const [sent, typ] = pick(KOM); const toks = sent.split(' ');
+   const words = toks.map(x => x.replace('|', '')); const set = toks.map((x, i) => x.endsWith('|') ? i : -1).filter(i => i >= 0);
+   return { t:'komma', q:'<b>Z</b> – Tippen Sie zwischen die Wörter, um die fehlenden Kommas zu setzen.', words, set, e: KERK[typ], sol: sent.replace(/\|/g, ','), stim: sent.replace(/\|/g, ''), key: sent };
+ }},
+ {id:'ug', teil:'u', t:'G: Grammatikfehler verbessern', ex:'Kasus, Genus, Tempus, Konjunktion', make: () => {
+   const [sent, art, r, f1, f2, why] = pick(UGA.filter(x => x[1].startsWith('G')));
+   return mc({ q:'Fehlerart <b>' + esc(art) + '</b> – Welche Verbesserung ist richtig?', s: esc(sent), right: r, wrong: [f1, f2], wide:true, e: esc(why), sol: r, stim: sent + ' (' + art + ')', key: sent });
+ }},
+ {id:'ua', teil:'u', t:'A: Ausdruck verbessern', ex:'voll viele → sehr viele', make: () => {
+   const [sent, art, r, f1, f2, why] = pick(UGA.filter(x => x[1].startsWith('A')));
+   return mc({ q:'Fehlerart <b>' + esc(art) + '</b> – Welche Verbesserung ist richtig?', s: esc(sent), right: r, wrong: [f1, f2], wide:true, e: esc(why), sol: r, stim: sent + ' (' + art + ')', key: sent });
+ }},
+ /* ===== Sprachwissen ===== */
+ {id:'fremd', teil:'s', t:'Fremdwörter: deutsche Bezeichnung', ex:'Hygiene → Sauberkeit', make: () => {
+   const [f, d] = pick(FREMD); const others = shuffle(FREMD.filter(x => x[0] !== f && x[1] !== d));
+   if (Math.random() < .25) return mc({ q:'Welches Fremdwort passt zu dieser deutschen Bezeichnung?', s:'<span class="word sm">' + esc(d) + '</span>', right: f, wrong: others.slice(0, 3).map(x => x[0]), wide:true,
+     e:'<b>' + esc(f) + '</b> = ' + esc(d), stim: d, key: 'r' + f });
+   return mc({ q:'Welche deutsche Bezeichnung passt zum Fremdwort?', s:'<span class="word sm">' + esc(f) + '</span>', right: d, wrong: others.slice(0, 3).map(x => x[1]), wide:true,
+     e:'<b>' + esc(f) + '</b> = ' + esc(d), stim: f, key: f });
+ }},
+ {id:'kbeg', teil:'s', t:'Kommasetzung begründen', ex:'Satzreihe · Apposition · Infinitivgruppe', make: () => {
+   const [sent, typ] = pick(KOM); const right = KTYP[typ];
+   return mc({ q:'Welche Begründung für die Kommasetzung trifft zu?', s: esc(sent.replace(/\|/g, ',')).replace(/,/g, '<b class="cm">,</b>'), fixed: Object.values(KTYP), right, wide:true, compact:true, e: KERK[typ], stim: sent.replace(/\|/g, ','), key: 'b' + sent });
+ }},
+ {id:'indi', teil:'s', t:'Indirekte Rede (Konjunktiv I)', ex:'…, ob sie Hilfe brauche.', make: () => {
+   if (Math.random() < .2) { const [ind, r, f1, f2] = pick(DIREKT);
+     return mc({ q:'Formen Sie den Satz in <b>direkte Rede</b> um. Welche Lösung ist richtig?', s: esc(ind), right: r, wrong: [f1, f2], wide:true,
+       e:'Direkte Rede: Indikativ, Anführungszeichen, Pronomen aus Sicht des Sprechers.', stim: ind, key: ind }); }
+   const [ein, dir, r, f1, f2] = pick(INDI);
+   return mc({ q:'Welcher Satz gibt die Aussage richtig in <b>indirekter Rede</b> (Konjunktiv I) wieder?', s: esc(ein) + ': „' + esc(dir) + '“', right: r, wrong: [f1, f2], wide:true,
+     e:'Konjunktiv I und angepasste Pronomen: <i>' + esc(r) + '</i>', stim: ein + ': „' + dir + '“', key: dir });
+ }},
+ {id:'modus', teil:'s', t:'Modus bestimmen', ex:'böte → Konjunktiv II', make: () => {
+   const [s, m] = pick(MODUS);
+   return mc({ q:'In welchem Modus steht der Satz?', s: esc(s), fixed: MODI, right: m, wide:true, e: R.modus, stim: s, key: s });
+ }},
+ {id:'modal', teil:'s', t:'Modalverben einsetzen', ex:'Notwendigkeit: Ich muss …', make: () => {
+   const [base, tpl, p] = pick(MODAL); const kinds = Object.keys(MODV); const want = pick(kinds);
+   const opts = shuffle(kinds).map(k => tpl.replace('{M}', MODV[k][p - 1]));
+   const right = tpl.replace('{M}', MODV[want][p - 1]);
+   return mc({ q:'Welcher Satz drückt eine <b>' + want + '</b> aus?', s: esc(base), fixed: opts, right, wide:true,
+     e:'<b>' + want + '</b>: ' + { Notwendigkeit:'müssen', Erlaubnis:'dürfen', Wunsch:'möchten (oder wollen)', 'Möglichkeit':'können' }[want] + '.', stim: base + ' (' + want + ')', key: base + want });
+ }},
+ {id:'pass', teil:'s', t:'Aktiv und Passiv', ex:'… wird blockiert · … stellte ein', make: () => {
+   if (Math.random() < .35) { const [p, r, f1, f2] = pick(PASSA);
+     return mc({ q:'Formen Sie den Passivsatz ins <b>Aktiv</b> um. Welche Lösung ist richtig?', s: esc(p), right: r, wrong: [f1, f2], wide:true,
+       e:'Der Handelnde (nach „von“) wird zum Subjekt, die Zeitform bleibt gleich.', stim: p, key: p }); }
+   const [a, r, f1, f2] = pick(PASS);
+   return mc({ q:'Welcher Satz ist das richtige <b>Passiv</b>?', s: esc(a), right: r, wrong: [f1, f2], wide:true, e: R.pass, stim: a, key: a });
+ }},
+ {id:'zvh', teil:'s', t:'Zeitverhältnisse erkennen', ex:'während → gleichzeitig', make: () => {
+   const [s, c, why] = pick(ZVH);
+   return mc({ q:'Welches Zeitverhältnis drückt der Satz aus?', s: esc(s), fixed:['Gleichzeitigkeit','Vor- bzw. Nachzeitigkeit'], right: c === 'g' ? 'Gleichzeitigkeit' : 'Vor- bzw. Nachzeitigkeit', wide:true,
+     e: esc(why), stim: s, key: s });
+ }},
+ {id:'tsatz', teil:'s', t:'Hauptsatz oder Nebensatz?', ex:'…, die sich im Wind wiegten,', make: () => {
+   const segs = pick(TSATZ).map(x => x.split('|')); const k = rnd(segs.length);
+   const html = segs.map((x, i) => i === k ? '<u><b>' + esc(x[0]) + '</b></u>' : esc(x[0])).join(' ');
+   const isH = segs[k][1] === 'H';
+   return mc({ q:'Ist der unterstrichene Teilsatz ein Hauptsatz oder ein Nebensatz?', s: html, fixed:['Hauptsatz','Nebensatz'], right: isH ? 'Hauptsatz' : 'Nebensatz',
+     e: isH ? 'Hauptsatz: Das konjugierte Verb steht an zweiter Stelle.' : 'Nebensatz: Einleitewort am Anfang, konjugiertes Verb am Ende.', stim: segs.map(x => x[0]).join(' ') + ' → ' + segs[k][0], key: segs[k][0] });
+ }},
+ {id:'wart', teil:'s', t:'Wortart und Bezugswort', ex:'die Kiste, die … → Relativpronomen', make: () => {
+   const [sent, t, bz] = pick(WART); const b = brace(sent);
+   const html = esc(b.pre) + '<u><b>' + esc(b.mid) + '</b></u>' + esc(b.post); const plain = b.pre + b.mid.toUpperCase() + b.post;
+   const nouns = [...new Set((b.pre + ' ' + b.post).replace(/[.,!?]/g, '').split(' ').filter((x, i) => x && /^[A-ZÄÖÜ]/.test(x) && !['Das','Die','Der','Den','Er','Es','Sie','Ich','Wir','So','Da','In','Jedes','Kennst','Frag'].includes(x)))];
+   if (bz && Math.random() < .4 && nouns.filter(x => x !== bz).length >= 1) {
+     return mc({ q:'Auf welches Wort bezieht sich das unterstrichene Wort?', s: html, right: bz, wrong: shuffle(nouns.filter(x => x !== bz)).slice(0, 2),
+       e:'<b>' + esc(b.mid) + '</b> (' + WTYP[t] + ') bezieht sich auf <b>' + esc(bz) + '</b>.', stim: plain, key: 'b' + sent }); }
+   return mc({ q:'Welche Wortart ist das unterstrichene Wort?', s: html, fixed:['Artikel','Relativpronomen','Demonstrativpronomen'], right: WTYP[t], wide:true,
+     e: DWHY[t].replace('<b>das</b>', '<b>' + esc(b.mid) + '</b>') + (bz ? ' Bezugswort: <b>' + esc(bz) + '</b>.' : ''), stim: plain, key: sent });
+ }},
+ {id:'stilm', teil:'s', t:'Sprachliche Mittel', ex:'wie ein Soldat → Vergleich', make: () => {
+   const [s, m] = pick(STILM);
+   return mc({ q:'Welches sprachliche Mittel liegt vor?', s: esc(s), right: m, wrong: shuffle(MITTEL.filter(x => x !== m)).slice(0, 3), wide:true, e: STILE[m], stim: s, key: s });
+ }},
+ {id:'rw', teil:'s', t:'Redewendungen erklären', ex:'jemanden vor den Kopf stoßen', make: () => {
+   const [w, r, f1, f2] = pick(RW);
+   return mc({ q:'Was bedeutet die Redewendung?', s:'<span class="word sm">' + esc(w) + '</span>', right: r, wrong: [f1, f2], wide:true, e:'<b>' + esc(w) + '</b> = ' + esc(r), stim: w, key: w });
+ }},
+ {id:'syn', teil:'s', t:'Synonym und Antonym', ex:'ein kühler Kopf → ruhig', make: () => {
+   if (Math.random() < .3) { const [b, c, sa] = pick(SYNANT);
+     return mc({ q:'Ist das Wort ein Synonym oder ein Antonym zu <b>' + esc(b) + '</b>?', s:'<span class="word sm">' + esc(c) + '</span>', fixed:['Synonym','Antonym'], right: sa === 'S' ? 'Synonym' : 'Antonym',
+       e:'<b>' + esc(c) + '</b> ist ' + (sa === 'S' ? 'ein Synonym (ähnliche Bedeutung)' : 'ein Antonym (gegensätzliche Bedeutung)') + ' zu „' + esc(b) + '“.', stim: b + ' – ' + c, key: b + c }); }
+   const [s, r, f1, f2] = pick(SYN); const x = bracketHtml(s);
+   return mc({ q:'Welches Wort kann das unterstrichene Wort im Satz ersetzen?', s: x.html, right: r, wrong: [f1, f2], wide:true,
+     e:'Im Satzzusammenhang: <b>' + esc(x.w) + '</b> = ' + esc(r), stim: x.pre + x.w.toUpperCase() + x.post, key: s });
+ }},
+ {id:'std', teil:'s', t:'Standardsprache', ex:'knalleng → sehr eng', make: () => {
+   const [s, u, r, f1, f2] = pick(STD); const i = s.indexOf(u);
+   const html = esc(s.slice(0, i)) + '<u><b>' + esc(u) + '</b></u>' + esc(s.slice(i + u.length));
+   return mc({ q:'Welche <b>standardsprachliche</b> Formulierung kann das unterstrichene Wort ersetzen?', s: html, right: r, wrong: [f1, f2], wide:true,
+     e:'„' + esc(u) + '“ ist umgangssprachlich. Standardsprache: <b>' + esc(r) + '</b>.', stim: s, key: s });
+ }},
+ {id:'wbild', teil:'s', t:'Wortbildung', ex:'Protestgruppe · stammverwandte Wörter', make: () => {
+   const r = Math.random();
+   if (r < .25) { const [k, a, f1, f2] = pick(KOMPW);
+     return mc({ q:'Wie lässt sich das Kompositum als Wortgruppe erklären?', s:'<span class="word sm">' + esc(k) + '</span>', right: a, wrong: [f1, f2], wide:true,
+       e:'Das letzte Wort bestimmt die Bedeutung: <b>' + esc(a) + '</b>.', stim: k, key: k }); }
+   if (r < .45) { const [g, k, f1, f2] = pick(WGRK);
+     return mc({ q:'Welches Kompositum passt zur Wortgruppe?', s: esc(g), right: k, wrong: [f1, f2], e:'<b>' + esc(k) + '</b>: Das Grundwort steht am Ende.', stim: g, key: g }); }
+   if (r < .65) { const [w, typ, why] = pick(ABLKOMP);
+     return mc({ q:'Ableitung oder Kompositum?', s:'<span class="word sm">' + esc(w) + '</span>', fixed:['Ableitung','Kompositum'], right: typ, e: esc(why), stim: w, key: 'a' + w }); }
+   const [w, art, rr, f1, f2] = pick(STAMM);
+   return mc({ q:'Welches stammverwandte <b>' + art + '</b> gehört zu diesem Wort?', s:'<span class="word sm">' + esc(w) + '</span>', right: rr, wrong: [f1, f2],
+     e:'<b>' + esc(w) + '</b> → ' + art + ': <b>' + esc(rr) + '</b>', stim: w + ' → ' + art, key: w + art });
+ }},
+ {id:'nomi', teil:'s', t:'Nominalisierung auflösen', ex:'das Eintippen → einzutippen', make: () => {
+   const [s, r, f1, f2] = pick(NOMI);
+   return mc({ q:'Welcher Satz enthält <b>keine Nominalisierung</b> mehr?', s: esc(s), right: r, wrong: [f1, f2], wide:true, e: R.nomi, stim: s, key: s });
+ }},
+ {id:'advb', teil:'s', t:'Adverbiale Bestimmungen', ex:'wegen einer Panne → kausal', make: () => {
+   const [s, c] = pick(ADVB); const x = bracketHtml(s);
+   return mc({ q:'Welche Adverbialbestimmung ist unterstrichen?', s: x.html, fixed: ADVA, right: ADVA[c], wide:true,
+     e:'Frage: <b>' + ADVF[c] + '</b> → ' + ADVA[c], stim: x.pre + x.w.toUpperCase() + x.post, key: s });
+ }},
+ {id:'umf', teil:'s', t:'Sätze umformen (*)', ex:'Vermutung → Tatsache · Satzgefüge', make: () => {
+   const [a, s, r, f1, f2, why] = pick(UMF);
+   return mc({ q: a, s: esc(s), right: r, wrong: [f1, f2], wide:true, e: esc(why), stim: s, key: a + s });
+ }}
+,
+ /* ===== Relativsätze ===== */
+ {id:'relp', teil:'rel', t:'Relativpronomen einsetzen', ex:'der Antrag, den wir gestellt haben', make: () => {
+   const [satz, a, bz, g, kas, probe] = pick(RELP);
+   return mc({ q:'Setzen Sie das richtige <b>Relativpronomen</b> ein.', s: gapHtml(satz), fixed: RP, right: a, compact:true,
+     e: 'Bezugswort: <b>' + esc(bz) + '</b> (' + GN[g] + '). Im Relativsatz: ' + esc(kas) + ' – Probe: <i>' + esc(probe) + '</i> → <b>' + esc(a) + '</b>.',
+     stim: satz, key: satz });
+ }},
+ {id:'relpr', teil:'rel', t:'Präposition + Relativpronomen', ex:'die Stadt, in der ich wohne', make: () => {
+   const [satz, a, bz, g, pr, kas] = pick(RELPR);
+   return mc({ q:'Setzen Sie das richtige <b>Relativpronomen</b> ein.', s: gapHtml(satz), fixed: RP, right: a, compact:true,
+     e: 'Bezugswort: <b>' + esc(bz) + '</b> (' + GN[g] + '). <b>' + esc(pr) + '</b> + ' + esc(kas) + ' → <b>' + esc(pr + ' ' + a) + '</b>.',
+     stim: satz, key: satz });
+ }},
+ {id:'relbild', teil:'rel', t:'Relativsätze bilden', ex:'zwei Sätze → ein Satz mit Relativsatz', make: () => {
+   const [s1, s2, start, parts, sol, why] = pick(RELB);
+   const order = shuffle(parts.map((p, i) => i));
+   return { t:'chips', q:'Verbinden Sie die beiden Sätze zu <b>einem</b> Satz mit Relativsatz. Tippen Sie die Bausteine in der richtigen Reihenfolge an – auch die <b>Kommas</b>.',
+     s: '<span class="src">' + esc(s1) + '</span> <span class="src">' + esc(s2) + '</span>',
+     start, chips: order.map(i => parts[i]), answers: [parts.join(' ')], sol, e: why, stim: s1 + ' / ' + s2, key: s1 + s2 };
+ }}
+];
+const BY = Object.fromEntries(M.map(m => [m.id, m]));
+const TEILE = [
+ { id:'r', t:'Richtig schreiben', sub:'Aufgabe 4: Strategien, das/dass, Getrennt- und Zusammenschreibung, Groß- und Kleinschreibung' },
+ { id:'u', t:'Überarbeiten', sub:'Aufgabe 5: Fehlerarten R, Z, G und A' },
+ { id:'s', t:'Sprachwissen und Sprachbewusstheit', sub:'Aufgaben zu Sachtext und literarischem Text' },
+ { id:'rel', t:'Relativsätze', sub:'Relativpronomen einsetzen und Relativsätze bilden' }
+];
+
+/* ---------- Speicher (nur dieses Gerät) ---------- */
+const KEY = 'msatrain.v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+let store = load();
+
+/* ---------- Startseite ---------- */
+function renderStart() {
+  $('#name').value = store.name || '';
+  $('#teile').innerHTML = TEILE.map(T => {
+    const ms = M.filter(m => m.teil === T.id);
+    return `<section class="teil"><div class="teilkopf"><h2>${T.t}</h2><span>${T.sub}</span>
+      <button class="mix" data-mix="${T.id}">Alles aus diesem Teil</button></div>
+      <div class="tiles">${ms.map(m => { const s = store[m.id];
+        return `<button class="tile" data-mod="${m.id}"><span class="tt">${esc(m.t)}</span><span class="ex">${esc(m.ex)}</span>${s ? `<span class="last">zuletzt ${s.c} von ${s.n}</span>` : ''}</button>`; }).join('')}</div></section>`;
+  }).join('');
+}
+
+/* ---------- Runde ---------- */
+let st = null;
+function startRound(ids, label) {
+  store.name = $('#name').value.trim(); save(store);
+  const n = +$('#laenge').value || 10;
+  st = { ids, label, n, i: 0, queue: [], score: 0, wrongs: [], used: new Set(), started: new Date() };
+  for (let k = 0; k < n; k++) st.queue.push(newTask());
+  show('quiz'); renderTask();
+}
+function newTask() {
+  for (let tries = 0; tries < 25; tries++) {
+    const mod = BY[pick(st.ids)]; const task = mod.make(); task.mod = mod.id;
+    if (!st.used.has(task.key) || tries === 24) { st.used.add(task.key); return task; }
+  }
+}
+function show(id) { ['start','quiz','result'].forEach(x => { $('#' + x).hidden = x !== id; }); window.scrollTo(0, 0); }
+
+let cur = null, answered = false;
+function renderTask() {
+  cur = st.queue[st.i]; answered = false; window.__bbrCur = cur;
+  const total = st.queue.length, first = st.i < st.n;
+  $('#prog').style.width = (100 * st.i / total) + '%';
+  $('#count').textContent = first ? `Aufgabe ${st.i + 1} von ${st.n}` : 'Wiederholung';
+  $('#modname').textContent = BY[cur.mod].t;
+  $('#regeltext').innerHTML = R[cur.mod]; $('#regel').hidden = true; $('#regelbtn').setAttribute('aria-expanded', 'false');
+  $('#q').innerHTML = cur.q; $('#fb').hidden = true; $('#weiter').hidden = true;
+  const area = $('#area'); area.className = 'area';
+  if (cur.t === 'mc') {
+    const short = cur.opts.every(o => o.length <= 7) && !cur.wide;
+    area.innerHTML = (cur.s ? `<div class="stim">${cur.s}</div>` : '') +
+      `<div class="opts ${short ? 'short n' + cur.opts.length : ''}${cur.compact ? ' cmp' : ''}">${cur.opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  } else if (cur.t === 'komma') {
+    area.innerHTML = `<div class="stim komma">${cur.words.map((w, i) => `<span class="w">${esc(w)}</span>` + (i < cur.words.length - 1 ? `<button class="slot" data-i="${i}" aria-label="Komma nach ${esc(w)}"><span></span></button>` : '')).join('')}</div>
+      <div class="acts"><button class="btn" id="pruefen">Prüfen</button></div>`;
+  } else if (cur.t === 'fehler') {
+    area.innerHTML = `<div class="stim fehl">${cur.words.map((w, i) => `<button class="fw" data-i="${i}">${esc(w)}</button>`).join(' ')}</div>
+      <div class="korr" hidden><label for="korrin">Richtig geschrieben:</label><input id="korrin" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="pruefen">Prüfen</button></div>`;
+    cur.step = 0; cur.picked = -1;
+  } else if (cur.t === 'chips') {
+    cur.sel = [];
+    area.innerHTML = (cur.s ? `<div class="stim">${cur.s}</div>` : '') + `<div class="stim build"><span class="start">${esc(cur.start)}</span> <span id="line"></span></div>
+      <div class="pool" id="pool">${cur.chips.map((c, i) => `<button class="chip" data-i="${i}">${esc(c)}</button>`).join('')}</div>
+      <div class="acts"><button class="btn ghost" id="zurueck">Zurück</button><button class="btn" id="pruefen">Prüfen</button></div>`;
+  }
+}
+
+function finish(ok, extraHtml) {
+  answered = true;
+  const first = st.i < st.n;
+  if (first) { if (ok) st.score++; else { st.wrongs.push(cur); if (st.queue.length < st.n + 5) st.queue.push(Object.assign({}, cur, { repeat: true })); } }
+  const fb = $('#fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `<p class="verdict">${ok ? 'Richtig.' : 'Leider falsch.'}</p>` +
+    (!ok && cur.sol ? `<p class="sol">Richtig ist: <b>${esc(cur.sol)}</b></p>` : '') +
+    (extraHtml || '') + (cur.e ? `<p class="why">${cur.e}</p>` : '');
+  if (!ok) { $('#regel').hidden = false; $('#regelbtn').setAttribute('aria-expanded', 'true'); }
+  $('#weiter').hidden = false; $('#weiter').focus({ preventScroll: true });
+  fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+$('#area').addEventListener('click', ev => {
+  if (!cur) return;
+  const b = ev.target.closest('button'); if (!b) return;
+  if (cur.t === 'mc' && b.classList.contains('opt')) {
+    if (answered) return; const i = +b.dataset.i; const ok = i === cur.a;
+    document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; if (j === cur.a) x.classList.add('right'); if (j === i && !ok) x.classList.add('wrong'); });
+    finish(ok);
+  } else if (cur.t === 'komma') {
+    if (b.classList.contains('slot') && !answered) b.classList.toggle('on');
+    if (b.id === 'pruefen' && !answered) {
+      const on = [...document.querySelectorAll('.slot')].filter(x => x.classList.contains('on')).map(x => +x.dataset.i);
+      const ok = on.length === cur.set.length && on.every(i => cur.set.includes(i));
+      document.querySelectorAll('.slot').forEach(x => { const i = +x.dataset.i; const need = cur.set.includes(i), has = x.classList.contains('on');
+        x.disabled = true; if (need && has) x.classList.add('right'); else if (need) x.classList.add('miss'); else if (has) x.classList.add('extra'); });
+      b.hidden = true; finish(ok);
+    }
+  } else if (cur.t === 'fehler') {
+    if (b.classList.contains('fw') && cur.step === 0) {
+      const i = +b.dataset.i; cur.picked = i; cur.step = 1;
+      document.querySelectorAll('.fw').forEach((x, j) => { x.disabled = true; if (j === cur.idx) x.classList.add('target'); if (j === i && i !== cur.idx) x.classList.add('wrong'); });
+      cur.hitWord = i === cur.idx;
+      const k = document.querySelector('.korr'); k.hidden = false;
+      if (!cur.hitWord) k.querySelector('label').innerHTML = 'Das falsche Wort war <b>' + esc(cur.wrong) + '</b>. Schreiben Sie es richtig:';
+      $('#korrin').focus();
+    }
+    if (b.id === 'pruefen' && cur.step === 1 && !answered) checkKorr();
+  } else if (cur.t === 'chips') {
+    if (answered) return;
+    if (b.classList.contains('chip') && b.parentElement.id === 'pool') { cur.sel.push(+b.dataset.i); b.disabled = true; drawLine(); }
+    if (b.classList.contains('chip') && b.parentElement.id === 'line') { const k = +b.dataset.k; const ci = cur.sel.splice(k, 1)[0]; document.querySelector(`#pool .chip[data-i="${ci}"]`).disabled = false; drawLine(); }
+    if (b.id === 'zurueck' && cur.sel.length) { const ci = cur.sel.pop(); document.querySelector(`#pool .chip[data-i="${ci}"]`).disabled = false; drawLine(); }
+    if (b.id === 'pruefen') {
+      if (cur.sel.length < cur.chips.length) { $('#line').classList.add('shake'); setTimeout(() => $('#line').classList.remove('shake'), 400); return; }
+      const said = cur.sel.map(i => cur.chips[i]).join(' '); const ok = cur.answers.includes(said);
+      document.querySelectorAll('.chip,#zurueck,#pruefen').forEach(x => x.disabled = true);
+      finish(ok, ok ? '' : `<p class="sol">Ihre Lösung: ${esc(cur.start + ' ' + said)}</p>`);
+    }
+  }
+});
+function drawLine() { $('#line').innerHTML = cur.sel.map((ci, k) => `<button class="chip in" data-k="${k}">${esc(cur.chips[ci])}</button>`).join(' '); }
+function checkKorr() {
+  const v = $('#korrin').value.trim(); const ok = cur.hitWord && v === cur.korr;
+  $('#korrin').disabled = true; $('#pruefen').disabled = true;
+  finish(ok, !ok && cur.hitWord && v ? `<p class="sol">Ihre Schreibung: ${esc(v)} → richtig: <b>${esc(cur.korr)}</b></p>` : '');
+}
+$('#area').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'korrin' && !answered) { ev.preventDefault(); checkKorr(); } });
+
+$('#weiter').addEventListener('click', next);
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && answered && !$('#quiz').hidden && ev.target.id !== 'korrin') { ev.preventDefault(); next(); } });
+function next() { st.i++; if (st.i >= st.queue.length) result(); else renderTask(); }
+$('#regelbtn').addEventListener('click', () => { const r = $('#regel'); r.hidden = !r.hidden; $('#regelbtn').setAttribute('aria-expanded', String(!r.hidden)); });
+$('#abbruch').addEventListener('click', () => { if (st && st.i > 0) result(true); else { show('start'); renderStart(); } });
+
+/* ---------- Ergebnis ---------- */
+function result(early) {
+  const n = early ? Math.min(st.i, st.n) : st.n; const c = st.score; const pct = n ? Math.round(100 * c / n) : 0;
+  if (st.ids.length === 1 && n) { store[st.ids[0]] = { n, c }; save(store); }
+  const d = new Date(); const dt = d.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric' }) + ', ' + d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' }) + ' Uhr';
+  $('#r-name').textContent = store.name || 'ohne Namen';
+  $('#r-datum').textContent = dt;
+  $('#r-bereich').textContent = st.label;
+  $('#r-zahl').textContent = `${c} von ${n}`;
+  $('#r-pct').textContent = pct + ' %';
+  $('#r-bar').style.width = pct + '%';
+  $('#r-text').textContent = pct >= 90 ? 'Sehr sicher. Probieren Sie einen anderen Bereich oder den Prüfungsmix.' : pct >= 70 ? 'Gut. Wiederholen Sie die Fehler unten noch einmal.' : 'Üben Sie diesen Bereich noch einmal. Lesen Sie vorher die Regel.';
+  $('#r-fehler').innerHTML = st.wrongs.length ? st.wrongs.map(w => `<li><span class="rm">${esc(BY[w.mod].t)}</span><span class="rs">${esc(w.stim || '')}</span><span class="rr">${esc(w.sol || w.opts?.[w.a] || '')}</span></li>`).join('') : '<li class="none">Keine Fehler.</li>';
+  $('#r-fehlerbox').hidden = false;
+  $('#nochmal').onclick = () => startRound(st.ids, st.label);
+  show('result');
+}
+$('#zurstart').addEventListener('click', () => { show('start'); renderStart(); });
+
+/* ---------- Start-Ereignisse ---------- */
+$('#teile').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-mod]'); if (t) { startRound([t.dataset.mod], BY[t.dataset.mod].t); return; }
+  const m = ev.target.closest('[data-mix]'); if (m) { const T = TEILE.find(x => x.id === m.dataset.mix); startRound(M.filter(x => x.teil === T.id).map(x => x.id), T.t + ' (gemischt)'); }
+});
+$('#allmix').addEventListener('click', () => startRound(M.map(x => x.id), 'Prüfungsmix'));
+$('#name').addEventListener('change', () => { store.name = $('#name').value.trim(); save(store); });
+
+/* Zähler für die Wortbank */
+const total = STRAT.length + DASS.length + GETR.length + GKS.length + SUFF.length + UR.length + KOM.length * 2 + UGA.length
+  + FREMD.length + INDI.length + DIREKT.length + MODUS.length + MODAL.length * 4 + PASS.length + PASSA.length + ZVH.length + TSATZ.length + WART.length
+  + STILM.length + RW.length + SYN.length + SYNANT.length + STD.length + KOMPW.length + WGRK.length + ABLKOMP.length + STAMM.length + NOMI.length + ADVB.length + UMF.length + RELP.length + RELPR.length + RELB.length;
+$('#bank').textContent = total.toLocaleString('de-DE');
+$('#nbereiche').textContent = M.length;
+renderStart();
+window.__bbr = { M, BY, R };
+}
+
+</script>
+</body>
+</html>
